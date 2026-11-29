@@ -72,6 +72,35 @@ export async function getRelatedPosts(post: Post, limit = 3): Promise<PostSummar
   return related;
 }
 
+/**
+ * Artículos para enlazar desde otras páginas (servicios, rubros): primero los que comparten
+ * alguna etiqueta y, si no alcanzan, los más nuevos. Así cada página enlaza siempre al blog.
+ */
+export async function getPostsParaEnlazar(tags: string[], limit = 3): Promise<PostSummary[]> {
+  const db = publicClient();
+  if (!db) return [];
+  const posts: PostSummary[] = [];
+  if (tags.length > 0) {
+    const { data, error } = await db
+      .from(TABLES.posts)
+      .select(POST_SUMMARY_FIELDS)
+      .eq('published', true)
+      .overlaps('tags', tags)
+      .order('published_at', { ascending: false, nullsFirst: false })
+      .limit(limit);
+    if (error) logError('getPostsParaEnlazar', error);
+    else posts.push(...((data ?? []) as PostSummary[]));
+  }
+  if (posts.length < limit) {
+    const recientes = await getPublishedPosts(limit + posts.length);
+    for (const p of recientes) {
+      if (posts.length >= limit) break;
+      if (!posts.some((x) => x.id === p.id)) posts.push(p);
+    }
+  }
+  return posts;
+}
+
 export async function getPublishedSlugs(): Promise<{ slug: string; updated_at: string }[]> {
   const db = publicClient();
   if (!db) return [];

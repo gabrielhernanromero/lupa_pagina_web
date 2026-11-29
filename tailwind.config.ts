@@ -26,7 +26,7 @@ const config: Config = {
         title: '#F1F5F9',
         body: '#94A3B8',
         list: '#CBD5E1',
-        muted: '#64748B',
+        muted: '#73839A', // 4,5:1 o más sobre todos los fondos (antes #64748B, no llegaba)
         danger: '#FCA5A5',
         line: {
           DEFAULT: 'rgba(255,255,255,0.08)',
@@ -100,12 +100,12 @@ const config: Config = {
             '--tw-prose-lead': '#94A3B8',
             '--tw-prose-links': '#38BDF8',
             '--tw-prose-bold': '#F1F5F9',
-            '--tw-prose-counters': '#64748B',
+            '--tw-prose-counters': '#73839A',
             '--tw-prose-bullets': '#2DD4BF',
             '--tw-prose-hr': 'rgba(255,255,255,0.08)',
             '--tw-prose-quotes': '#F1F5F9',
             '--tw-prose-quote-borders': '#2DD4BF',
-            '--tw-prose-captions': '#64748B',
+            '--tw-prose-captions': '#73839A',
             '--tw-prose-code': '#F1F5F9',
             '--tw-prose-pre-code': '#CBD5E1',
             '--tw-prose-pre-bg': '#0D1422',

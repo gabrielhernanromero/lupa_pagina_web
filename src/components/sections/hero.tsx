@@ -16,12 +16,18 @@ export function Hero() {
       />
       <div className="relative mx-auto grid max-w-site grid-cols-[repeat(auto-fit,minmax(min(100%,440px),1fr))] items-center gap-14">
         <div className="flex flex-col gap-6">
-          <h1 className="m-0 text-balance font-display text-[clamp(38px,6vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-title">
-            Tu trabajo ya es bueno. <GradientText>Que se note.</GradientText>
+          {/* El h1 dice qué hacemos (para Google y las IA) y el lema queda como título grande. */}
+          <h1 className="m-0 flex flex-col gap-4">
+            <span className="text-[13px] font-semibold uppercase tracking-[0.14em] text-teal">
+              Páginas web, SEO y marketing para pymes de servicios
+            </span>
+            <span className="text-balance font-display text-[clamp(38px,6vw,64px)] font-bold leading-[1.05] tracking-[-0.02em] text-title">
+              Tu trabajo ya es bueno. <GradientText>Que se note.</GradientText>
+            </span>
           </h1>
           <p className="m-0 max-w-[540px] text-pretty text-[clamp(17px,1.6vw,19px)] leading-[1.6]">
-            Web, Google y redes para pymes de servicios. Un solo equipo de desarrollo y marketing para que te
-            encuentren, te vean serio y te escriban.
+            Un solo equipo de desarrollo y marketing para que te encuentren en Google y en la IA, te vean serio y te
+            escriban.
           </p>
           <div className="mt-1 flex flex-wrap gap-3">
             <WhatsAppLink

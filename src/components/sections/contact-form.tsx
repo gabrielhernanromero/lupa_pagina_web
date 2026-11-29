@@ -80,6 +80,14 @@ export function ContactForm() {
   const [error, setError] = useState<{ campo: Campo; mensaje: string } | null>(null);
   const [trampa, setTrampa] = useState('');
   const abierto = useRef(0);
+  const empezado = useRef(false);
+
+  /** form_start: la primera vez que la persona toca un campo. */
+  const onFocus = () => {
+    if (empezado.current) return;
+    empezado.current = true;
+    trackEvent('form_start', {});
+  };
 
   useEffect(() => {
     abierto.current = Date.now();
@@ -96,6 +104,7 @@ export function ContactForm() {
     const err = validar(form);
     if (err) {
       setError(err);
+      trackEvent('form_error', { campo: err.campo });
       const el = e.currentTarget.querySelector<HTMLElement>(`[data-campo="${err.campo}"]`);
       el?.focus();
       return;
@@ -111,6 +120,7 @@ export function ContactForm() {
   return (
     <form
       onSubmit={onSubmit}
+      onFocus={onFocus}
       noValidate
       aria-label="Formulario de contacto"
       className="relative flex flex-col gap-4 rounded-[20px] border border-line bg-surface p-[clamp(22px,3vw,32px)]"

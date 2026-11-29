@@ -13,6 +13,7 @@ import type {
   VideoConfig,
   VideoContent,
 } from '@/lib/blog/blocks';
+import { optimizarImagenesHtml } from '@/lib/blog/imagenes-html';
 import { cn } from '@/lib/utils';
 
 /** Bloques sin interacción. El HTML ya viene limpio desde la API (ver lib/blog/sanitize.ts). */
@@ -23,7 +24,7 @@ const PROSE_BASE = 'prose prose-lupa max-w-none';
 
 export function TextBlock({ content }: { content: TextContent }) {
   if (!content.html) return null;
-  return <div className={PROSE} dangerouslySetInnerHTML={{ __html: content.html }} />;
+  return <div className={PROSE} dangerouslySetInnerHTML={{ __html: optimizarImagenesHtml(content.html) }} />;
 }
 
 export function TextImageBlock({ content, config }: { content: TextImageContent; config: TextImageConfig }) {
@@ -34,7 +35,7 @@ export function TextImageBlock({ content, config }: { content: TextImageContent;
       {content.html && (
         <div
           className={cn(PROSE_BASE, imageLeft && 'md:order-2')}
-          dangerouslySetInnerHTML={{ __html: content.html }}
+          dangerouslySetInnerHTML={{ __html: optimizarImagenesHtml(content.html) }}
         />
       )}
       {content.image && (

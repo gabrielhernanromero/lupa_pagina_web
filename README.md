@@ -8,7 +8,7 @@ Home de una sola página (con anclas) para **Lupa Servicios Digitales**, más un
 
 - **Next.js 16** (App Router, 100 % estático) + **React 19** + **TypeScript**
 - **Tailwind CSS 3** + componentes estilo **shadcn/ui** (Radix): Sheet, Tabs, Button, Input y Textarea
-- **Framer Motion** (aparición al scrollear, carga diferida con `LazyMotion`)
+- Aparición al scrollear con CSS + `IntersectionObserver` (`components/motion/`), sin librería de animación
 - **lucide-react** (íconos)
 - **@next/third-parties** (Google Analytics 4)
 - Blog: **Supabase** (base de datos + imágenes), **Auth.js / NextAuth v5** (login del panel), **TipTap** (editor de texto) y **dnd-kit** (editor de bloques)
@@ -32,13 +32,14 @@ npm run dev                  # http://localhost:3000
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Chequeo de tipos |
 | `npm run generate:firma` | Regenera `public/firma/logo-firma.png` |
+| `npm run indexnow` | Avisa a Bing (IndexNow) todas las páginas del sitemap publicado. Usarlo después de publicar páginas nuevas; los artículos se avisan solos. |
 
 ## Variables de entorno
 
 | Variable | Uso |
 | --- | --- |
 | `NEXT_PUBLIC_WHATSAPP_NUMBER` | WhatsApp Business de Lupa en formato wa.me (`5491172634803` = 11 7263-4803). Si no está, se usa ese mismo por defecto. El número visible del sitio se arma solo a partir de este. |
-| `NEXT_PUBLIC_GA_ID` | ID de GA4 (`G-XXXXXXXXXX`). Si está vacío, GA no se carga. |
+| `NEXT_PUBLIC_GA_ID` | Opcional. ID de GA4 (`G-XXXXXXXXXX`); si está, tiene prioridad sobre `siteConfig.googleAnalyticsId`. Sirve para medir en local o en preview. |
 | `SUPABASE_URL` | URL del proyecto de Supabase del blog. |
 | `SUPABASE_PUBLISHABLE_KEY` | Clave *publishable* (o *anon* en proyectos viejos). Solo puede leer artículos publicados. |
 | `SUPABASE_SECRET_KEY` | Clave *secret* (o *service_role*). **Secreta**: solo la usa el servidor detrás del login. |
@@ -147,13 +148,36 @@ En `/admin/usuarios` se crean los usuarios del equipo (nombre, email, cargo, Lin
 
 ## Analítica (GA4)
 
-| Evento | Parámetros |
-| --- | --- |
-| `click_whatsapp` | `origen`: `header` · `hero` · `plan` · `casos` · `footer` · `flotante` · `formulario` · `404` · `blog` · `servicio` (y `plan` o `servicio` según de dónde viene) |
-| `submit_form` | `necesidad` |
-| `view_plan_tab` | `tab` |
-| `read_progress` | `slug`, `percent` (25, 50, 75 y 100 % de un artículo leído) |
-| `share` | `method` (`whatsapp`, `linkedin`, `copiar`), `slug` |
+GA4 se carga con el ID de `siteConfig.googleAnalyticsId` (solo en el sitio publicado, así las pruebas locales y los preview de Vercel no ensucian los datos) o con `NEXT_PUBLIC_GA_ID`, que tiene prioridad. Sin ninguno de los dos, no se carga nada. El panel `/admin` nunca se mide.
+
+Además de lo que GA4 mide solo (visitas, origen del tráfico, dispositivo, scroll al 90 %, links a otros sitios), la web manda estos eventos:
+
+| Evento | Cuándo | Parámetros |
+| --- | --- | --- |
+| `click_whatsapp` | Clic en cualquier botón de WhatsApp | `origen`: `header` · `hero` · `plan` · `casos` · `footer` · `flotante` · `formulario` · `404` · `blog` · `servicio` (y `plan` o `servicio` según de dónde viene) |
+| `form_start` | Primera vez que se toca un campo del formulario | — |
+| `form_error` | Se intentó enviar con un campo mal | `campo` |
+| `submit_form` | Formulario enviado | `necesidad` |
+| `view_plan_tab` | Cambio de pestaña en Planes | `tab` |
+| `faq_open` | Se abre una pregunta frecuente | `pregunta` |
+| `view_section` | La visita llega a una sección (home y páginas de servicio) | `seccion` (el id: `servicios`, `planes`, `casos`, `contacto`…) |
+| `view_cta` | Se ve un llamado a la acción | `cta`: `blog` o `servicio-<id>` |
+| `click_link` | Clic en un link (no WhatsApp) | `tipo` (`interno`, `externo`, `ancla`, `email`, `telefono`), `texto`, `destino`, `zona` (`articulo`, `contenido`, `menu`, `footer`) |
+| `read_progress` | Se leyó el 25, 50, 75 y 100 % de un artículo | `slug`, `percent` |
+| `read_section` | El lector llega a un subtítulo (h2) del artículo | `slug`, `seccion`, `orden` |
+| `read_time` | 15 s, 30 s, 1, 2, 5 y 10 min de lectura con la pestaña a la vista | `slug`, `segundos` |
+| `share` | Se comparte un artículo | `method` (`whatsapp`, `linkedin`, `copiar`), `slug` |
+| `filter_blog` | Filtro por etiqueta en `/blog` | `etiqueta` |
+| `page_not_found` | Alguien llega a una página que no existe | `ruta`, `desde` |
+
+Para medir un elemento nuevo, alcanza con `data-medir-vista="nombre"` en cualquier elemento: cuando se ve, manda `view_cta` con ese nombre.
+
+### Configuración en GA4 (una sola vez)
+
+1. *Administrar → Eventos*: marcar `click_whatsapp` y `submit_form` como **eventos clave** (son las consultas).
+2. *Administrar → Definiciones personalizadas → Crear dimensión personalizada* (alcance **Evento**), una por parámetro: `origen`, `plan`, `servicio`, `tab`, `necesidad`, `campo`, `pregunta`, `seccion`, `orden`, `cta`, `tipo`, `texto`, `destino`, `zona`, `slug`, `percent`, `segundos`, `method`, `etiqueta`, `ruta`, `desde`. Sin esto, los parámetros no aparecen en los informes (y no se recuperan para atrás).
+3. *Administrar → Flujos de datos → Web → Configurar etiqueta → Definir el tráfico interno*: cargar la IP de la oficina y de las casas del equipo, y activar el filtro, para no medirse a sí mismos.
+4. *Administrar → Vínculos con productos → Search Console*: vincular la propiedad de `lupaserviciosdigitales.com` para ver con qué búsquedas de Google llega cada página.
 
 ## SEO / GEO
 
@@ -161,6 +185,10 @@ En `/admin/usuarios` se crean los usuarios del equipo (nombre, email, cargo, Lin
 - JSON-LD: `ProfessionalService` + `OfferCatalog`, un `Service` por pilar y `FAQPage`.
 - `robots.txt` permite Googlebot, Bingbot, GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot y Google-Extended (bloquea `/admin`).
 - Todo el contenido está en el HTML estático, incluidos los planes de todos los tabs y las respuestas del FAQ, para que lo lean los buscadores con IA que no ejecutan JavaScript.
+- El `<h1>` de la home dice qué hacemos ("Páginas web, SEO y marketing para pymes de servicios") y el lema va como título grande dentro del mismo `<h1>`.
+- **Enlaces internos al blog:** la home muestra los 3 últimos artículos y cada página de servicio los de sus etiquetas (`etiquetasBlog` en `data/paginas-servicios.ts`); si no hay del tema, los más nuevos. Al publicar desde el panel se regeneran solas.
+- **IndexNow:** al publicar, editar o borrar un artículo publicado se avisa a Bing y a los demás buscadores de IndexNow (`lib/indexnow.ts`, solo desde el sitio publicado). La clave está en `public/<clave>.txt`. ChatGPT busca en buena parte con Bing, por eso suma para GEO. Google no usa IndexNow: para Google está el sitemap en Search Console.
+- Las imágenes dentro del texto de los artículos se cargan al acercarse y en el tamaño de cada pantalla (`lib/blog/imagenes-html.ts`).
 
 ## Decisiones respecto del handoff
 
@@ -180,7 +208,7 @@ En `/admin/usuarios` se crean los usuarios del equipo (nombre, email, cargo, Lin
 - [ ] Revisar el texto de `/privacidad` (es un borrador base)
 - [ ] Fotos del equipo (hoy son avatares con iniciales)
 - [ ] Logo de Iron Tower (con permiso)
-- [ ] `NEXT_PUBLIC_GA_ID` en Vercel
+- [ ] ID de GA4 de Priscila en `siteConfig.googleAnalyticsId` (`src/config/site.ts`) y configuración de GA4 (ver *Analítica*)
 
 ## Fase 2
 

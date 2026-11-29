@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter, Sora } from 'next/font/google';
 
 import { GradientDefs } from '@/components/brand/gradient-defs';
-import { MotionProvider } from '@/components/motion/motion-provider';
+import { RevealObserver } from '@/components/motion/reveal-observer';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
@@ -41,7 +41,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="es-AR" className={`${sora.variable} ${inter.variable}`}>
+    // data-scroll-behavior: el scroll suave queda para las anclas; al cambiar de página Next.js salta directo arriba.
+    <html lang="es-AR" data-scroll-behavior="smooth" className={`${sora.variable} ${inter.variable}`}>
       <head>
         {/* Sin JavaScript, el contenido con animación de entrada se muestra igual. */}
         <noscript>
@@ -50,7 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         <GradientDefs />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
+        <RevealObserver />
       </body>
     </html>
   );

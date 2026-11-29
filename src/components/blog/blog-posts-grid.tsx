@@ -3,6 +3,7 @@
 import { useMemo, useState } from 'react';
 
 import { PostCard } from '@/components/blog/post-card';
+import { trackEvent } from '@/lib/analytics';
 import type { PostSummary } from '@/lib/blog/types';
 import { cn } from '@/lib/utils';
 
@@ -28,14 +29,25 @@ export function BlogPostsGrid({ posts }: { posts: PostSummary[] }) {
     <div className="flex flex-col gap-10">
       {tags.length > 1 && (
         <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por tema">
-          <button type="button" onClick={() => setActive(null)} aria-pressed={active === null} className={chip(active === null)}>
+          <button
+            type="button"
+            onClick={() => {
+              trackEvent('filter_blog', { etiqueta: 'Todos' });
+              setActive(null);
+            }}
+            aria-pressed={active === null}
+            className={chip(active === null)}
+          >
             Todos
           </button>
           {tags.map((tag) => (
             <button
               key={tag}
               type="button"
-              onClick={() => setActive(active === tag ? null : tag)}
+              onClick={() => {
+                if (active !== tag) trackEvent('filter_blog', { etiqueta: tag });
+                setActive(active === tag ? null : tag);
+              }}
               aria-pressed={active === tag}
               className={chip(active === tag)}
             >

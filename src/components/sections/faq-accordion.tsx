@@ -3,6 +3,7 @@
 import { useId, useState } from 'react';
 
 import type { PreguntaFrecuente } from '@/data/faq';
+import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
 /**
@@ -28,7 +29,10 @@ export function FaqAccordion({ items }: { items: PreguntaFrecuente[] }) {
                 id={btnId}
                 aria-expanded={isOpen}
                 aria-controls={panelId}
-                onClick={() => setOpen(isOpen ? -1 : i)}
+                onClick={() => {
+                  if (!isOpen) trackEvent('faq_open', { pregunta: f.q });
+                  setOpen(isOpen ? -1 : i);
+                }}
                 className="group flex w-full cursor-pointer items-center justify-between gap-5 bg-transparent py-[22px] text-left focus-visible:outline-none"
               >
                 <span className="font-display text-[17px] font-semibold leading-[1.4] text-title group-focus-visible:underline group-focus-visible:decoration-teal group-focus-visible:underline-offset-4">

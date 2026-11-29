@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ChevronRight, MessageCircle } from 'lucide-react';
 
+import { BlogDestacados } from '@/components/blog/blog-destacados';
 import { ICON_GRADIENT } from '@/components/brand/gradient-defs';
 import { Reveal } from '@/components/motion/reveal';
 import { CheckItem, Section, SectionHeading } from '@/components/section';
@@ -17,6 +18,7 @@ import { casos } from '@/data/casos';
 import { getPaginaServicio, paginasServicios } from '@/data/paginas-servicios';
 import { extras, planes, vigenciaPrecios, type Plan } from '@/data/planes';
 import { servicios } from '@/data/servicios';
+import { getPostsParaEnlazar } from '@/lib/blog/queries';
 import { precioExtra } from '@/lib/format';
 import { serializeJsonLd } from '@/lib/jsonld';
 import { toPlanView } from '@/lib/plan-view';
@@ -73,6 +75,7 @@ export default async function ServicioPage({ params }: Props) {
   const extrasServicio = porIds(pagina.extras, extras);
   const destacado = planesServicio.find((p) => p.destacado)?.id;
   const otros = servicios.filter((s) => s.id !== servicio.id);
+  const articulos = await getPostsParaEnlazar(pagina.etiquetasBlog);
   const caso = pagina.mostrarCaso ? casos[0] : undefined;
   const Icon = iconosServicio[servicio.icono];
   const url = `${siteConfig.url}/servicios/${servicio.id}`;
@@ -274,6 +277,16 @@ export default async function ServicioPage({ params }: Props) {
         <FaqAccordion items={pagina.preguntas} />
       </Section>
 
+      {/* Del blog: enlaces internos a los artículos del tema */}
+      <BlogDestacados
+        id="articulos"
+        className="border-b border-line"
+        eyebrow="Del blog"
+        titulo="Para leer antes de decidir."
+        texto="Guías escritas para dueños de pymes de servicios, sin tecnicismos."
+        posts={articulos}
+      />
+
       {/* Otros servicios */}
       <Section containerClassName="gap-8" aria-labelledby="otros-titulo">
         <h2 id="otros-titulo" className="m-0 font-display text-[clamp(24px,3vw,32px)] font-bold text-title">
@@ -303,7 +316,10 @@ export default async function ServicioPage({ params }: Props) {
 
       {/* Llamado final */}
       <section className="px-6 pb-[clamp(72px,9vw,112px)]">
-        <div className="relative mx-auto max-w-[880px] overflow-hidden rounded-[22px] border border-teal/25 bg-surface px-7 py-10 text-center md:px-12">
+        <div
+          data-medir-vista={`servicio-${servicio.id}`}
+          className="relative mx-auto max-w-[880px] overflow-hidden rounded-[22px] border border-teal/25 bg-surface px-7 py-10 text-center md:px-12"
+        >
           <div
             aria-hidden="true"
             className="pointer-events-none absolute left-1/2 top-0 h-64 w-[min(560px,100%)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.18),transparent_70%)]"

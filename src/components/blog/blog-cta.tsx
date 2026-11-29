@@ -9,6 +9,7 @@ import { cn } from '@/lib/utils';
 export function BlogCta({ title, className }: { title?: string; className?: string }) {
   return (
     <aside
+      data-medir-vista="blog"
       className={cn(
         'relative overflow-hidden rounded-[22px] border border-teal/25 bg-surface px-7 py-10 text-center md:px-12',
         className,

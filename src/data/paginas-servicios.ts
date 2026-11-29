@@ -25,6 +25,8 @@ export interface PaginaServicio {
   mensaje: string;
   /** Muestra el caso de Iron Tower. */
   mostrarCaso?: boolean;
+  /** Etiquetas del blog cuyos artículos se enlazan desde esta página. */
+  etiquetasBlog: string[];
 }
 
 /** Reutiliza una pregunta de la home (misma respuesta en todo el sitio). */
@@ -41,6 +43,7 @@ function entrega(id: string): string {
 export const paginasServicios: PaginaServicio[] = [
   {
     id: 'sitios-web',
+    etiquetasBlog: ['Sitios web'],
     metaTitulo: 'Diseño de páginas web para pymes',
     metaDescripcion:
       'Webs con diseño propio, rápidas y pensadas para que te escriban por WhatsApp: landing, sitio institucional o web con blog y panel. Zona Oeste y todo el país.',
@@ -74,6 +77,7 @@ export const paginasServicios: PaginaServicio[] = [
   },
   {
     id: 'seo-geo',
+    etiquetasBlog: ['SEO', 'GEO e IA', 'Google Business'],
     metaTitulo: 'SEO y GEO para pymes: aparecé en Google y en la IA',
     metaDescripcion:
       'Que te encuentren en Google, en Google Maps y en ChatGPT, Gemini o Perplexity. SEO técnico, ficha de Google Business Profile, contenido y medición mensual.',
@@ -103,6 +107,7 @@ export const paginasServicios: PaginaServicio[] = [
   },
   {
     id: 'marketing-contenido',
+    etiquetasBlog: ['Redes sociales', 'Marketing de contenidos'],
     metaTitulo: 'Manejo de redes sociales y contenido para pymes',
     metaDescripcion:
       'Estrategia, diseño, reels y publicación en Instagram, Facebook, LinkedIn y Google Business Profile. Constancia profesional e informe mensual de resultados.',
@@ -134,6 +139,7 @@ export const paginasServicios: PaginaServicio[] = [
   },
   {
     id: 'sistemas-automatizaciones-ia',
+    etiquetasBlog: ['Automatizaciones', 'GEO e IA'],
     metaTitulo: 'Sistemas a medida, automatizaciones y bots con IA para pymes',
     metaDescripcion:
       'Si tu empresa se maneja con planillas, papeles y WhatsApp, lo ordenamos: sistemas de gestión a medida, bots de WhatsApp con IA, automatizaciones y tableros.',

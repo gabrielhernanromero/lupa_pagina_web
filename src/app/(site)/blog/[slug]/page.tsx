@@ -12,6 +12,7 @@ import { ShareLinks } from '@/components/blog/share-links';
 import { siteConfig } from '@/config/site';
 import { splitSavedBlocks } from '@/lib/blog/blocks';
 import { formatPostDate, postPlainText, readingMinutes } from '@/lib/blog/format';
+import { optimizarImagenesHtml } from '@/lib/blog/imagenes-html';
 import { getPublishedPost, getPublishedSlugs, getRelatedPosts } from '@/lib/blog/queries';
 import { serializeJsonLd } from '@/lib/jsonld';
 
@@ -124,7 +125,7 @@ export default async function BlogPostPage({ params }: Props) {
             {post.content && (
               <div className="px-6 pt-[clamp(32px,5vw,48px)]">
                 <div className="mx-auto max-w-[760px]">
-                  <div className={PROSE} dangerouslySetInnerHTML={{ __html: post.content }} />
+                  <div className={PROSE} dangerouslySetInnerHTML={{ __html: optimizarImagenesHtml(post.content) }} />
                 </div>
               </div>
             )}

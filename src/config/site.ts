@@ -51,6 +51,13 @@ export const siteConfig = {
   ubicacion: 'Zona Oeste, Buenos Aires · Atención en todo el país',
 
   /**
+   * ID de la propiedad de Google Analytics 4 (G-XXXXXXXXXX). Es público: igual aparece en el HTML.
+   * Solo se usa en el sitio publicado; la variable NEXT_PUBLIC_GA_ID, si está, tiene prioridad.
+   * PENDIENTE: el ID de la cuenta de Priscila.
+   */
+  googleAnalyticsId: null as string | null,
+
+  /**
    * Redes de Lupa. PENDIENTE: [LINKEDIN_LUPA] y [INSTAGRAM_LUPA].
    * Mientras estén en null, los links no se muestran ni se publican en el JSON-LD.
    */

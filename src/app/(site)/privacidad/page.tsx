@@ -45,8 +45,9 @@ export default function PrivacidadPage() {
             medio.
           </p>
           <p>
-            Además, usamos Google Analytics 4 para medir de forma agregada cómo se usa el sitio (páginas vistas, clics
-            en los botones de contacto, tipo de dispositivo). Google Analytics usa cookies propias. Podés bloquearlas
+            Además, usamos Google Analytics 4 para medir de forma agregada cómo se usa el sitio: qué páginas se visitan,
+            hasta dónde y durante cuánto tiempo se leen, en qué botones y links se hace clic, si se empieza a completar el
+            formulario (sin lo que escribís en él) y el tipo de dispositivo. Google Analytics usa cookies propias. Podés bloquearlas
             desde la configuración de tu navegador o con el{' '}
             <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">
               complemento de inhabilitación de Google

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 
+import { MedirNoEncontrada } from '@/components/analytics/medir-no-encontrada';
 import { LogoMark } from '@/components/brand/logo';
 import { SiteShell } from '@/components/layout/site-shell';
 import { buttonVariants } from '@/components/ui/button';
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <SiteShell>
+      <MedirNoEncontrada />
       <section className="relative px-6 py-[clamp(72px,12vw,140px)]">
         <div
           aria-hidden="true"
