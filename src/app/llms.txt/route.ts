@@ -3,6 +3,7 @@ import { getPublishedPosts } from '@/lib/blog/queries';
 import { casos } from '@/data/casos';
 import { faq } from '@/data/faq';
 import { extras, planes, tabsPlanes } from '@/data/planes';
+import { rubros } from '@/data/rubros';
 import { servicios } from '@/data/servicios';
 import { detallePlan, precioExtra, precioLabel, precioSufijo } from '@/lib/format';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
@@ -58,6 +59,7 @@ export async function GET() {
     '',
     `- [Inicio](${u}/): servicios, planes, casos, equipo y contacto`,
     ...servicios.map((s) => `- [${s.titulo}](${u}/servicios/${s.id}): ${s.bajada}`),
+    ...rubros.map((r) => `- [${r.h1}](${u}/rubros/${r.id}): ${r.metaDescripcion}`),
     `- [Blog](${u}/blog): guías sobre sitios web, Google, redes e IA para pymes`,
     `- [Política de privacidad](${u}/privacidad)`,
     '',

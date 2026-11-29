@@ -8,7 +8,8 @@ export type OrigenWhatsApp =
   | 'formulario'
   | '404'
   | 'blog'
-  | 'servicio';
+  | 'servicio'
+  | 'rubro';
 
 declare global {
   interface Window {

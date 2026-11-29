@@ -61,6 +61,7 @@ En Vercel: *Project → Settings → Environment Variables*.
 | `src/data/planes.ts` | Planes por categoría, notas de cada tab, extras y línea de vigencia de precios |
 | `src/data/servicios.ts` | Los 4 pilares de servicio |
 | `src/data/paginas-servicios.ts` | Contenido de las páginas `/servicios/...` |
+| `src/data/rubros.ts` | Contenido de las páginas por rubro `/rubros/...` |
 | `src/data/faq.ts` | Preguntas frecuentes (alimenta el acordeón **y** el JSON-LD `FAQPage`) |
 | `src/data/casos.ts` | Casos de clientes y la frase de la franja de confianza |
 | `src/data/home.ts` | Problemas, pasos del proceso, beneficios, equipo y opciones del formulario |
@@ -137,6 +138,10 @@ Todo lo del blog en Supabase lleva el prefijo `lupa_` (tablas `lupa_posts` y `lu
 ## Páginas por servicio
 
 `/servicios/sitios-web`, `/servicios/seo-geo`, `/servicios/marketing-contenido` y `/servicios/sistemas-automatizaciones-ia`. El contenido está en `src/data/paginas-servicios.ts` (título para Google, introducción, para quién es, planes, extras y preguntas). Los planes y precios se toman de `src/data/planes.ts`, así siempre coinciden con la home. Cada página tiene JSON-LD `Service`, `BreadcrumbList` y `FAQPage`, y está en el sitemap y en `/llms.txt`.
+
+## Páginas por rubro
+
+`/rubros/trabajos-en-altura` y `/rubros/prevencion-de-incendios`: lo mismo que hacemos para cualquier pyme de servicios, contado con los clientes, las búsquedas y las señales de confianza de cada rubro. El contenido está en `src/data/rubros.ts`. Para sumar un rubro alcanza con agregarlo ahí: aparece solo en el footer, en el sitemap y en `/llms.txt`. **Cada rubro tiene que tener contenido propio** (no el mismo texto con otro nombre): Google penaliza las páginas casi iguales. Después de publicar uno nuevo, correr `npm run indexnow`.
 
 ## Bandeja de consultas
 

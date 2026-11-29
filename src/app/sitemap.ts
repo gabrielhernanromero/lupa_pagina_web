@@ -1,6 +1,7 @@
 import type { MetadataRoute } from 'next';
 
 import { siteConfig } from '@/config/site';
+import { rubros } from '@/data/rubros';
 import { servicios } from '@/data/servicios';
 import { getPublishedSlugs } from '@/lib/blog/queries';
 
@@ -25,6 +26,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: 'monthly' as const,
       priority: 0.9,
+    })),
+    ...rubros.map((r) => ({
+      url: `${siteConfig.url}/rubros/${r.id}`,
+      lastModified: now,
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
     })),
     { url: `${siteConfig.url}/blog`, lastModified: lastPost ?? now, changeFrequency: 'weekly', priority: 0.7 },
     ...posts.map((p) => ({

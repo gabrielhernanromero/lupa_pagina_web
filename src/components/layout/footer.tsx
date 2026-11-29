@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { Logo } from '@/components/brand/logo';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { mailtoHref, siteConfig } from '@/config/site';
+import { rubros } from '@/data/rubros';
 import { servicios } from '@/data/servicios';
 
 export function Footer() {
@@ -28,6 +29,11 @@ export function Footer() {
             {servicios.map((s) => (
               <Link key={s.id} href={`/servicios/${s.id}`} className="w-fit text-body transition-colors hover:text-title">
                 {s.titulo}
+              </Link>
+            ))}
+            {rubros.map((r) => (
+              <Link key={r.id} href={`/rubros/${r.id}`} className="w-fit text-body transition-colors hover:text-title">
+                Para empresas de {r.nombre}
               </Link>
             ))}
           </nav>
