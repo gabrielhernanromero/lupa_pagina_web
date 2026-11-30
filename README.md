@@ -181,6 +181,9 @@ Para medir un elemento nuevo, alcanza con `data-medir-vista="nombre"` en cualqui
 
 ### Configuración en GA4 (una sola vez)
 
+Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de eventos y usuarios en 14 meses; `click_whatsapp` y `submit_form` como eventos clave (contados una vez por sesión, sin valor); las 22 dimensiones creadas con nombre en castellano (Artículo = `slug`, Origen WhatsApp = `origen`, Porcentaje leído = `percent`, Sección vista = `seccion`, Llamado a la acción = `cta`, etc.); vínculo con la propiedad de dominio de Search Console. Google signals, apagado.
+
+
 1. *Administrar → Eventos*: marcar `click_whatsapp` y `submit_form` como **eventos clave** (son las consultas).
 2. *Administrar → Definiciones personalizadas → Crear dimensión personalizada* (alcance **Evento**), una por parámetro: `origen`, `plan`, `servicio`, `rubro`, `tab`, `necesidad`, `campo`, `pregunta`, `seccion`, `orden`, `cta`, `tipo`, `texto`, `destino`, `zona`, `slug`, `percent`, `segundos`, `method`, `etiqueta`, `ruta`, `desde`. Sin esto, los parámetros no aparecen en los informes (y no se recuperan para atrás).
 3. *Administrar → Flujos de datos → Web → Configurar etiqueta → Definir el tráfico interno*: cargar la IP de la oficina y de las casas del equipo, y activar el filtro, para no medirse a sí mismos.
@@ -216,7 +219,9 @@ Para medir un elemento nuevo, alcanza con `data-medir-vista="nombre"` en cualqui
 - [ ] Fotos del equipo (hoy son avatares con iniciales)
 - [ ] Logo de Iron Tower (con permiso)
 - [x] ID de GA4 en `siteConfig.googleAnalyticsId` (cuenta de Gabriel)
-- [ ] Configuración de GA4 (eventos clave, dimensiones, tráfico interno; ver *Analítica*) y Search Console verificado
+- [x] Configuración de GA4 (retención 14 meses, eventos clave, 22 dimensiones, vínculo con Search Console)
+- [x] Search Console (propiedad de dominio, TXT en Hostinger) con sitemap enviado, y Bing Webmaster importado
+- [ ] Tráfico interno en GA4 (IPs del equipo), opcional
 
 ## Fase 2
 
