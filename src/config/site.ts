@@ -53,9 +53,9 @@ export const siteConfig = {
   /**
    * ID de la propiedad de Google Analytics 4 (G-XXXXXXXXXX). Es público: igual aparece en el HTML.
    * Solo se usa en el sitio publicado; la variable NEXT_PUBLIC_GA_ID, si está, tiene prioridad.
-   * PENDIENTE: el ID de la cuenta de Priscila.
+   * Propiedad "lupaserviciosdigitales.com" (flujo "Web Lupa") en la cuenta de Google de Gabriel.
    */
-  googleAnalyticsId: null as string | null,
+  googleAnalyticsId: 'G-BC5Z8EG14L' as string | null,
 
   /**
    * Redes de Lupa. PENDIENTE: [LINKEDIN_LUPA] y [INSTAGRAM_LUPA].

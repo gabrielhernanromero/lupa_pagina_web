@@ -153,13 +153,13 @@ En `/admin/usuarios` se crean los usuarios del equipo (nombre, email, cargo, Lin
 
 ## Analítica (GA4)
 
-GA4 se carga con el ID de `siteConfig.googleAnalyticsId` (solo en el sitio publicado, así las pruebas locales y los preview de Vercel no ensucian los datos) o con `NEXT_PUBLIC_GA_ID`, que tiene prioridad. Sin ninguno de los dos, no se carga nada. El panel `/admin` nunca se mide.
+GA4 se carga con el ID de `siteConfig.googleAnalyticsId` (`G-BC5Z8EG14L`, propiedad en la cuenta de Google de Gabriel; solo en el sitio publicado, así las pruebas locales y los preview de Vercel no ensucian los datos) o con `NEXT_PUBLIC_GA_ID`, que tiene prioridad. Sin ninguno de los dos, no se carga nada. El panel `/admin` nunca se mide.
 
 Además de lo que GA4 mide solo (visitas, origen del tráfico, dispositivo, scroll al 90 %, links a otros sitios), la web manda estos eventos:
 
 | Evento | Cuándo | Parámetros |
 | --- | --- | --- |
-| `click_whatsapp` | Clic en cualquier botón de WhatsApp | `origen`: `header` · `hero` · `plan` · `casos` · `footer` · `flotante` · `formulario` · `404` · `blog` · `servicio` (y `plan` o `servicio` según de dónde viene) |
+| `click_whatsapp` | Clic en cualquier botón de WhatsApp | `origen`: `header` · `hero` · `plan` · `casos` · `footer` · `flotante` · `formulario` · `404` · `blog` · `servicio` · `rubro` (y `plan`, `servicio` o `rubro` según de dónde viene) |
 | `form_start` | Primera vez que se toca un campo del formulario | — |
 | `form_error` | Se intentó enviar con un campo mal | `campo` |
 | `submit_form` | Formulario enviado | `necesidad` |
@@ -175,12 +175,14 @@ Además de lo que GA4 mide solo (visitas, origen del tráfico, dispositivo, scro
 | `filter_blog` | Filtro por etiqueta en `/blog` | `etiqueta` |
 | `page_not_found` | Alguien llega a una página que no existe | `ruta`, `desde` |
 
+En la *Medición mejorada* del flujo web, **"Interacciones con formularios" va apagada**: GA4 mandaría su propio `form_start` y se contaría doble con el de la web. Lo demás (vistas, desplazamientos, clics de salida, búsquedas, videos, descargas) queda prendido.
+
 Para medir un elemento nuevo, alcanza con `data-medir-vista="nombre"` en cualquier elemento: cuando se ve, manda `view_cta` con ese nombre.
 
 ### Configuración en GA4 (una sola vez)
 
 1. *Administrar → Eventos*: marcar `click_whatsapp` y `submit_form` como **eventos clave** (son las consultas).
-2. *Administrar → Definiciones personalizadas → Crear dimensión personalizada* (alcance **Evento**), una por parámetro: `origen`, `plan`, `servicio`, `tab`, `necesidad`, `campo`, `pregunta`, `seccion`, `orden`, `cta`, `tipo`, `texto`, `destino`, `zona`, `slug`, `percent`, `segundos`, `method`, `etiqueta`, `ruta`, `desde`. Sin esto, los parámetros no aparecen en los informes (y no se recuperan para atrás).
+2. *Administrar → Definiciones personalizadas → Crear dimensión personalizada* (alcance **Evento**), una por parámetro: `origen`, `plan`, `servicio`, `rubro`, `tab`, `necesidad`, `campo`, `pregunta`, `seccion`, `orden`, `cta`, `tipo`, `texto`, `destino`, `zona`, `slug`, `percent`, `segundos`, `method`, `etiqueta`, `ruta`, `desde`. Sin esto, los parámetros no aparecen en los informes (y no se recuperan para atrás).
 3. *Administrar → Flujos de datos → Web → Configurar etiqueta → Definir el tráfico interno*: cargar la IP de la oficina y de las casas del equipo, y activar el filtro, para no medirse a sí mismos.
 4. *Administrar → Vínculos con productos → Search Console*: vincular la propiedad de `lupaserviciosdigitales.com` para ver con qué búsquedas de Google llega cada página.
 
@@ -213,7 +215,8 @@ Para medir un elemento nuevo, alcanza con `data-medir-vista="nombre"` en cualqui
 - [ ] Revisar el texto de `/privacidad` (es un borrador base)
 - [ ] Fotos del equipo (hoy son avatares con iniciales)
 - [ ] Logo de Iron Tower (con permiso)
-- [ ] ID de GA4 de Priscila en `siteConfig.googleAnalyticsId` (`src/config/site.ts`) y configuración de GA4 (ver *Analítica*)
+- [x] ID de GA4 en `siteConfig.googleAnalyticsId` (cuenta de Gabriel)
+- [ ] Configuración de GA4 (eventos clave, dimensiones, tráfico interno; ver *Analítica*) y Search Console verificado
 
 ## Fase 2
 
