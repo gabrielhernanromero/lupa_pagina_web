@@ -12,7 +12,7 @@ interface Params {
 }
 
 async function getExisting(id: string) {
-  return adminClient().from(TABLES.posts).select('slug, published, published_at').eq('id', id).maybeSingle();
+  return adminClient().from(TABLES.posts).select('slug, published, published_at, author_id, author_name').eq('id', id).maybeSingle();
 }
 
 /** Guardar cambios de un artículo. */
@@ -31,9 +31,12 @@ export async function PATCH(req: Request, { params }: Params) {
   if (!existing) return apiError('Artículo inexistente.', 404);
 
   const published_at = input.published && !existing.published_at ? new Date().toISOString() : existing.published_at;
+  // Firma cargada a mano (sin usuario del panel): se mantiene hasta que elijan un autor.
+  const firmaManual = !input.author_id && !existing.author_id && Boolean(existing.author_name);
+  const firma = firmaManual ? {} : await firmaDeAutor(input.author_id);
   const { data, error } = await adminClient()
     .from(TABLES.posts)
-    .update({ ...input, ...(await firmaDeAutor(input.author_id)), published_at })
+    .update({ ...input, ...firma, published_at })
     .eq('id', id)
     .select('id, slug, published')
     .single();

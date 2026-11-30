@@ -377,7 +377,9 @@ export function PostEditor({ post, templates: initialTemplates, initialTemplate,
           Autor
         </label>
         <select id="autor" value={authorId} onChange={(e) => setAuthorId(e.target.value)} className={ui.inputSm}>
-          <option value="">Equipo de Lupa (sin firma)</option>
+          <option value="">
+            {post?.author_name && !post.author_id ? `${post.author_name} (firma actual)` : 'Equipo de Lupa (sin firma)'}
+          </option>
           {autores.map((a) => (
             <option key={a.id} value={a.id}>
               {a.nombre}
