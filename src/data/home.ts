@@ -34,7 +34,7 @@ export interface Integrante {
   gradiente: 'directo' | 'inverso';
 }
 
-/** PENDIENTE: [APELLIDO_PRISCILA], [LINKEDIN_PRISCILA] y fotos del equipo. */
+/** PENDIENTE: [LINKEDIN_PRISCILA] y fotos del equipo. */
 export const equipo: Integrante[] = [
   {
     nombre: 'Gabriel Romero',
@@ -45,8 +45,8 @@ export const equipo: Integrante[] = [
     gradiente: 'directo',
   },
   {
-    nombre: 'Priscila [APELLIDO_PRISCILA]',
-    iniciales: 'P',
+    nombre: 'Priscila Pachilla',
+    iniciales: 'PP',
     rol: 'Marketing y contenido',
     bio: 'Planifica, diseña, edita y publica para que tu marca se vea constante y profesional.',
     linkedin: null,

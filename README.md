@@ -210,7 +210,7 @@ Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de evento
 
 ## Pendientes
 
-- [ ] `[APELLIDO_PRISCILA]` en `src/data/home.ts`
+- [x] Apellido de Priscila (Pachilla) en `src/data/home.ts`
 - [ ] `[LINKEDIN_PRISCILA]` en `src/data/home.ts` (`linkedin`)
 - [ ] `[LINKEDIN_LUPA]` e `[INSTAGRAM_LUPA]` en `src/config/site.ts` (`redes`)
 - [ ] `[MES AÑO]` y `[Precios finales / + IVA]` en `src/data/planes.ts` (`vigenciaPrecios`)
