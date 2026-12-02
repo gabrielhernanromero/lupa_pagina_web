@@ -1,5 +1,6 @@
-import { MessageCircle, Search } from 'lucide-react';
+import { Search } from 'lucide-react';
 
+import { WhatsApp } from '@/components/brand/icons';
 import { GradientText } from '@/components/section';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { buttonVariants } from '@/components/ui/button';
@@ -35,14 +36,16 @@ export function Hero() {
               origen="hero"
               className={buttonVariants({ variant: 'primary', size: 'lg' })}
             >
-              <MessageCircle className="h-[18px] w-[18px]" strokeWidth={2} aria-hidden="true" />
-              Hablemos por WhatsApp
+              <WhatsApp className="h-[18px] w-[18px]" aria-hidden="true" />
+              Pedí tu diagnóstico sin cargo
             </WhatsAppLink>
             <a href="#planes" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
               Ver planes
             </a>
           </div>
-          <p className="m-0 text-[13px] text-muted">Diagnóstico inicial sin cargo · Te respondemos en el día hábil</p>
+          <p className="m-0 text-[13px] text-muted">
+            <span className="font-medium text-body">Se abre WhatsApp</span> · Te respondemos en el día hábil
+          </p>
         </div>
 
         <SearchMock />

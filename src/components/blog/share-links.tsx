@@ -1,9 +1,9 @@
 'use client';
 
 import { useState } from 'react';
-import { Check, Link2, MessageCircle } from 'lucide-react';
+import { Check, Link2 } from 'lucide-react';
 
-import { Linkedin } from '@/components/brand/icons';
+import { Linkedin, WhatsApp } from '@/components/brand/icons';
 import { trackEvent } from '@/lib/analytics';
 
 const btn =
@@ -34,7 +34,7 @@ export function ShareLinks({ url, title, slug }: { url: string; title: string; s
         onClick={() => trackEvent('share', { method: 'whatsapp', slug })}
         className={btn}
       >
-        <MessageCircle className="h-4 w-4" aria-hidden="true" />
+        <WhatsApp className="h-4 w-4" aria-hidden="true" />
         WhatsApp
       </a>
       <a

@@ -1,10 +1,11 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, ChevronRight, MessageCircle, Search } from 'lucide-react';
+import { ArrowRight, ChevronRight, Search } from 'lucide-react';
 
 import { BlogDestacados } from '@/components/blog/blog-destacados';
 import { ICON_GRADIENT } from '@/components/brand/gradient-defs';
+import { WhatsApp } from '@/components/brand/icons';
 import { Reveal } from '@/components/motion/reveal';
 import { Section, SectionHeading } from '@/components/section';
 import { FaqAccordion } from '@/components/sections/faq-accordion';
@@ -134,7 +135,7 @@ export default async function RubroPage({ params }: Props) {
                 params={{ rubro: rubro.id }}
                 className={buttonVariants({ variant: 'primary', size: 'lg' })}
               >
-                <MessageCircle className="h-5 w-5" aria-hidden="true" />
+                <WhatsApp className="h-5 w-5" aria-hidden="true" />
                 Pedí tu diagnóstico sin cargo
               </WhatsAppLink>
               <a href="#que-mostrar" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
@@ -319,7 +320,7 @@ export default async function RubroPage({ params }: Props) {
             params={{ rubro: rubro.id }}
             className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'relative mt-7')}
           >
-            <MessageCircle className="h-5 w-5" aria-hidden="true" />
+            <WhatsApp className="h-5 w-5" aria-hidden="true" />
             Escribinos por WhatsApp
           </WhatsAppLink>
         </div>

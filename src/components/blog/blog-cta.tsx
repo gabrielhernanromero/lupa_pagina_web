@@ -1,4 +1,4 @@
-import { MessageCircle } from 'lucide-react';
+import { WhatsApp } from '@/components/brand/icons';
 
 import { buttonVariants } from '@/components/ui/button';
 import { WhatsAppLink } from '@/components/whatsapp-link';
@@ -31,7 +31,7 @@ export function BlogCta({ title, className }: { title?: string; className?: stri
         origen="blog"
         className={cn(buttonVariants({ variant: 'primary', size: 'lg' }), 'relative mt-7')}
       >
-        <MessageCircle className="h-5 w-5" aria-hidden="true" />
+        <WhatsApp className="h-5 w-5" aria-hidden="true" />
         Escribinos por WhatsApp
       </WhatsAppLink>
     </aside>

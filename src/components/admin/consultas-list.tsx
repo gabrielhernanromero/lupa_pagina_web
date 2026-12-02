@@ -3,8 +3,9 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { Archive, Check, Inbox, Loader2, MessageCircle, RotateCcw, Trash2 } from 'lucide-react';
+import { Archive, Check, Inbox, Loader2, RotateCcw, Trash2 } from 'lucide-react';
 
+import { WhatsApp } from '@/components/brand/icons';
 import { cn } from '@/lib/utils';
 import { ui } from './styles';
 import { apiErrorMessage, toast } from './ui';
@@ -123,7 +124,7 @@ function Tarjeta({
           rel="noopener noreferrer"
           className={cn(ui.btnPrimary, 'px-3 py-2 text-[13px]')}
         >
-          <MessageCircle className="h-4 w-4" aria-hidden="true" /> Responder por WhatsApp
+          <WhatsApp className="h-4 w-4" aria-hidden="true" /> Responder por WhatsApp
         </a>
         {notasCambiaron && (
           <button type="button" disabled={busy} onClick={() => patch({ notas }, 'Nota guardada.')} className={cn(ui.btnOutline, 'px-3 py-2 text-[13px]')}>
