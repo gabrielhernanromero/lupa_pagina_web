@@ -271,6 +271,9 @@ export default async function ServicioPage({ params }: Props) {
               </div>
             ))}
           </Reveal>
+          <Link href={`/casos/${caso.id}`} className="inline-flex items-center gap-1 self-start text-[15px] font-semibold">
+            Ver el caso completo <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </Link>
         </Section>
       )}
 

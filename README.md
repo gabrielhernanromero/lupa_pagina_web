@@ -64,7 +64,7 @@ En Vercel: *Project → Settings → Environment Variables*.
 | `src/data/paginas-servicios.ts` | Contenido de las páginas `/servicios/...` |
 | `src/data/rubros.ts` | Contenido de las páginas por rubro `/rubros/...` |
 | `src/data/faq.ts` | Preguntas frecuentes (alimenta el acordeón **y** el JSON-LD `FAQPage`) |
-| `src/data/casos.ts` | Casos de clientes y la frase de la franja de confianza |
+| `src/data/casos.ts` | Casos de clientes (tarjeta de la home y página `/casos/...` con cifras, qué hicimos, hitos y capturas en `public/casos/`) y la frase de la franja de confianza |
 | `src/data/home.ts` | Problemas, pasos del proceso, beneficios, equipo y opciones del formulario |
 
 Al cambiar precios o planes se actualizan solos la página, el JSON-LD (`OfferCatalog`) y `/llms.txt`.

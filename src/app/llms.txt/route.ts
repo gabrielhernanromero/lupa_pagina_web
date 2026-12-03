@@ -73,7 +73,9 @@ export async function GET() {
     '',
     '## Casos',
     '',
-    ...casos.map((c) => `- [${c.cliente}](${c.url}) (${c.rubro}): ${c.queHicimos} Resultado: ${c.resultado}`),
+    ...casos.map(
+      (c) => `- [${c.cliente}](${u}/casos/${c.id}) (${c.rubro}, sitio: ${c.url}): ${c.queHicimos} Resultado: ${c.resultado}`,
+    ),
     '',
     '## Preguntas frecuentes',
     '',
@@ -84,6 +86,7 @@ export async function GET() {
     `- [Inicio](${u}/): servicios, planes, casos, equipo y contacto`,
     ...servicios.map((s) => `- [${s.titulo}](${u}/servicios/${s.id}): ${s.bajada}`),
     ...rubros.map((r) => `- [${r.h1}](${u}/rubros/${r.id}): ${r.metaDescripcion}`),
+    ...casos.map((c) => `- [${c.metaTitulo}](${u}/casos/${c.id}): ${c.metaDescripcion}`),
     `- [Blog](${u}/blog): guías sobre sitios web, Google, redes e IA para pymes`,
     `- [Política de privacidad](${u}/privacidad)`,
     '',

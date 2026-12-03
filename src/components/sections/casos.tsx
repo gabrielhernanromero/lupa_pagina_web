@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 import { Reveal } from '@/components/motion/reveal';
 import { Section, SectionHeading } from '@/components/section';
 import { WhatsAppLink } from '@/components/whatsapp-link';
@@ -39,6 +41,9 @@ export function Casos() {
                 <dd className="m-0 text-base font-medium leading-[1.55] text-title">{c.resultado}</dd>
               </div>
             </dl>
+            <Link href={`/casos/${c.id}`} className="inline-flex items-center gap-1 self-start text-[15px] font-semibold">
+              Ver el caso completo <span aria-hidden="true">→</span>
+            </Link>
           </Reveal>
         ))}
 
