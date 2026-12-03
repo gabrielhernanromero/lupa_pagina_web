@@ -25,6 +25,8 @@ export interface PaginaServicio {
   mensaje: string;
   /** Muestra el caso de Iron Tower. */
   mostrarCaso?: boolean;
+  /** Muestra, debajo de los planes, el alcance de los abonos de gestión digital y los ejemplos de contenido. */
+  mostrarGestion?: boolean;
   /** Etiquetas del blog cuyos artículos se enlazan desde esta página. */
   etiquetasBlog: string[];
 }
@@ -121,11 +123,20 @@ export const paginasServicios: PaginaServicio[] = [
       'Marcas con las redes quietas o sin una línea visual clara.',
       'Empresas que venden a otras empresas y quieren generar confianza en LinkedIn.',
     ],
-    planes: ['redes-esencial', 'integral', 'b2b-autoridad'],
+    planes: ['basico', 'presencia-activa', 'presencia-total'],
     extras: ['reel-adicional', 'pieza-grafica'],
+    mostrarGestion: true,
     preguntas: [
       deLaHome('¿Puedo contratar solo el marketing, sin web?'),
       deLaHome('¿Tengo que mandarles fotos y videos?'),
+      {
+        q: '¿Qué pasa en las primeras dos semanas?',
+        a: 'Hay una etapa inicial de unos 14 días: armamos tu logo e identidad visual si no tenés, configuramos los perfiles y preparamos el calendario. El calendario regular arranca cuando termina esa etapa y tenemos tu material.',
+      },
+      {
+        q: '¿Responden los mensajes y comentarios?',
+        a: 'No. Los abonos no incluyen atender mensajes privados, comentarios ni consultas de tus clientes: eso queda en manos de tu equipo.',
+      },
       {
         q: '¿Está incluida la publicidad paga?',
         a: 'No. La publicidad paga (Meta Ads o Google Ads) y su presupuesto no están incluidos en los planes.',

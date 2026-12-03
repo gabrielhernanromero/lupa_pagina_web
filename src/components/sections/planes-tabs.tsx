@@ -1,9 +1,12 @@
 'use client';
 
+import { ArrowDown } from 'lucide-react';
+
 import { CheckItem } from '@/components/section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { buttonVariants } from '@/components/ui/button';
+import type { FrecuenciaCanal } from '@/data/planes';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
 
@@ -13,12 +16,19 @@ export interface PlanView {
   paraQuien: string;
   precio: string;
   sufijo: string;
+  /** Precio regular de referencia ya formateado ('' si el plan no tiene promoción). */
+  precioRegular: string;
+  etiquetaPromo: string;
   detalle: string;
+  frecuencias: FrecuenciaCanal[];
   incluye: string[];
   nota: string;
   destacado: boolean;
+  etiquetaDestacado: string;
   ctaTexto: string;
   mensaje: string;
+  /** Ancla de la galería de ejemplos ('' si no tiene). */
+  ejemplos: string;
 }
 
 export interface TabView {
@@ -26,6 +36,8 @@ export interface TabView {
   label: string;
   nota: string;
   planes: PlanView[];
+  /** Bloque extra debajo de la nota (se arma en el servidor). */
+  contenido?: React.ReactNode;
 }
 
 export function PlanesTabs({ tabs }: { tabs: TabView[] }) {
@@ -58,6 +70,7 @@ export function PlanesTabs({ tabs }: { tabs: TabView[] }) {
             ))}
           </div>
           {t.nota && <p className="m-0 max-w-[820px] text-sm leading-[1.6] text-body">{t.nota}</p>}
+          {t.contenido}
         </TabsContent>
       ))}
     </Tabs>
@@ -75,20 +88,55 @@ export function PlanCard({ plan: p }: { plan: PlanView }) {
       <article className="flex h-full flex-col gap-[18px] rounded-[19px] bg-surface px-6 py-7">
         {p.destacado && (
           <div className="self-start rounded-full bg-brand px-[11px] py-[5px] text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
-            Más elegido
+            {p.etiquetaDestacado}
           </div>
         )}
         <div className="flex flex-col gap-1.5">
           <h3 className="m-0 font-display text-[21px] font-semibold text-title">{p.nombre}</h3>
           <p className="m-0 text-sm leading-[1.5]">{p.paraQuien}</p>
         </div>
+
         <div className="flex flex-col gap-1">
+          {p.precioRegular && (
+            <>
+              <p className="m-0 mb-1.5 self-start rounded-full border border-teal/35 bg-teal/[0.08] px-2.5 py-[3px] text-[11px] font-semibold uppercase tracking-[0.06em] text-teal">
+                {p.etiquetaPromo}
+              </p>
+              <p className="m-0 text-[13px] text-muted">
+                Precio regular{' '}
+                <del className="decoration-[1.5px]">
+                  {p.precioRegular}
+                  {p.sufijo}
+                </del>
+              </p>
+            </>
+          )}
           <p className="m-0 flex flex-wrap items-baseline gap-1">
+            {p.precioRegular && <span className="sr-only">{p.etiquetaPromo}:</span>}
             <span className="font-display text-[30px] font-bold tracking-[-0.01em] text-title">{p.precio}</span>
             {p.sufijo && <span className="text-[15px] text-body">{p.sufijo}</span>}
           </p>
           <p className="m-0 text-[13px] text-muted">{p.detalle}</p>
         </div>
+
+        {p.frecuencias.length > 0 && (
+          <div className="flex flex-col divide-y divide-line rounded-[14px] border border-line bg-ink/50 px-4">
+            {p.frecuencias.map((f) => (
+              <div key={f.canal} className="flex flex-col gap-1.5 py-3">
+                <p className="m-0 text-[11px] font-semibold uppercase tracking-[0.08em] text-teal">{f.canal}</p>
+                <dl className="m-0 flex flex-col gap-1">
+                  {f.items.map((it) => (
+                    <div key={it.formato} className="flex justify-between gap-3 text-[13.5px] leading-[1.4]">
+                      <dt className="text-body">{it.formato}</dt>
+                      <dd className="m-0 text-right font-semibold text-title">{it.cantidad}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            ))}
+          </div>
+        )}
+
         <ul className="m-0 flex flex-grow list-none flex-col gap-[9px] p-0 text-sm leading-[1.45] text-list">
           {p.incluye.map((it) => (
             <CheckItem key={it} className="gap-[9px]">
@@ -97,6 +145,16 @@ export function PlanCard({ plan: p }: { plan: PlanView }) {
           ))}
         </ul>
         {p.nota && <p className="m-0 text-[12.5px] leading-[1.5] text-muted">{p.nota}</p>}
+        {p.ejemplos && (
+          <a
+            href={`#${p.ejemplos}`}
+            className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-teal hover:text-sky"
+          >
+            Ver ejemplos de contenido
+            <span className="sr-only"> del plan {p.nombre}</span>
+            <ArrowDown className="h-4 w-4" aria-hidden="true" />
+          </a>
+        )}
         <WhatsAppLink
           mensaje={p.mensaje}
           origen="plan"

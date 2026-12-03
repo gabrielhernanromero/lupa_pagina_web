@@ -8,6 +8,8 @@ import { ICON_GRADIENT } from '@/components/brand/gradient-defs';
 import { WhatsApp } from '@/components/brand/icons';
 import { Reveal } from '@/components/motion/reveal';
 import { CheckItem, Section, SectionHeading } from '@/components/section';
+import { AlcanceGestion } from '@/components/sections/alcance-gestion';
+import { EjemplosContenido } from '@/components/sections/ejemplos-contenido';
 import { FaqAccordion } from '@/components/sections/faq-accordion';
 import { PlanCard } from '@/components/sections/planes-tabs';
 import { Proceso } from '@/components/sections/proceso';
@@ -230,6 +232,12 @@ export default async function ServicioPage({ params }: Props) {
             <PlanCard key={p.id} plan={{ ...toPlanView(p), destacado: p.id === destacado }} />
           ))}
         </div>
+        {pagina.mostrarGestion && (
+          <>
+            <AlcanceGestion />
+            <EjemplosContenido />
+          </>
+        )}
         {extrasServicio.length > 0 && (
           <div className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-7">
             <h3 className="m-0 font-display text-[19px] font-semibold text-title">También podés sumar</h3>

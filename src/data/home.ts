@@ -20,7 +20,7 @@ export const beneficios: { icono: IconoBeneficio; titulo: string; texto: string 
   { icono: 'llave', titulo: 'La web es tuya', texto: 'Dominio y accesos a nombre de tu empresa.' },
   { icono: 'numeros', titulo: 'Números claros', texto: 'Cada mes sabés qué pasó y qué sigue.' },
   { icono: 'charla', titulo: 'Hablás con quien hace el trabajo', texto: 'Sin intermediarios ni ejecutivos de cuenta.' },
-  { icono: 'calendario', titulo: 'Sin contratos eternos', texto: 'Mínimo 3 meses en marketing y después mes a mes.' },
+  { icono: 'calendario', titulo: 'Sin contratos eternos', texto: 'Mínimo 3 meses en los abonos de gestión digital y después mes a mes.' },
 ];
 
 export interface Integrante {

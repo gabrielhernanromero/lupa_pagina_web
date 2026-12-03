@@ -58,7 +58,8 @@ En Vercel: *Project → Settings → Environment Variables*.
 | Archivo | Contenido |
 | --- | --- |
 | `src/config/site.ts` | Nombre, dominio, WhatsApp, email, redes, mensajes de WhatsApp y menú |
-| `src/data/planes.ts` | Planes por categoría, notas de cada tab, extras y línea de vigencia de precios |
+| `src/data/planes.ts` | Planes por categoría, notas de cada tab, precio inicial promocional (`promoInicial`), alcance de los abonos de gestión digital (`alcanceGestion`), extras y línea de vigencia de precios |
+| `src/data/ejemplos-contenido.ts` | Galería "Conocé cómo trabajamos" de los abonos: grupos por plan, títulos y textos alternativos de cada maqueta |
 | `src/data/servicios.ts` | Los 4 pilares de servicio |
 | `src/data/paginas-servicios.ts` | Contenido de las páginas `/servicios/...` |
 | `src/data/rubros.ts` | Contenido de las páginas por rubro `/rubros/...` |
@@ -69,6 +70,15 @@ En Vercel: *Project → Settings → Environment Variables*.
 Al cambiar precios o planes se actualizan solos la página, el JSON-LD (`OfferCatalog`) y `/llms.txt`.
 
 Formato de precios: `Intl.NumberFormat('es-AR', ARS)`. `mostrarPrecio: false` muestra "Consultar", `precio: null` muestra "A cotizar" y los planes mensuales llevan "/mes".
+
+**Abonos de gestión digital** (Básico, Presencia Activa y Presencia Total; primera pestaña de Planes):
+
+- `precio` es el precio inicial promocional y `precioRegular` el regular de referencia, que se muestra tachado con la etiqueta "Precio inicial promocional" (sin porcentajes de descuento). En el JSON-LD el regular va como `StrikethroughPrice`.
+- `promoInicial.condicion` es la vigencia de la promoción y aparece debajo de cada precio; con `null` no se publica.
+- `destacado` + `etiquetaDestacado` marcan el plan "Recomendado".
+- `frecuencias` arma la tablita de cantidades por canal y `ejemplos` el link "Ver ejemplos de contenido" a su grupo de la galería.
+- Debajo de las tarjetas (home y `/servicios/marketing-contenido`) van la etapa inicial de 14 días, qué necesitamos del cliente y qué no incluye (`alcanceGestion`), y la galería de ejemplos.
+- Las maquetas de la galería son ilustrativas, dibujadas con HTML/SVG (sin fotos ni logos de terceros) y llevan la etiqueta "Ejemplo ilustrativo". Cuando haya piezas reales autorizadas, se reemplazan en `components/sections/ejemplos-contenido.tsx`.
 
 ## Estructura
 
@@ -214,6 +224,9 @@ Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de evento
 - [ ] `[LINKEDIN_PRISCILA]` en `src/data/home.ts` (`linkedin`)
 - [ ] `[LINKEDIN_LUPA]` e `[INSTAGRAM_LUPA]` en `src/config/site.ts` (`redes`)
 - [ ] `[MES AÑO]` y `[Precios finales / + IVA]` en `src/data/planes.ts` (`vigenciaPrecios`)
+- [ ] Cuántos meses dura el precio inicial promocional de los abonos (`promoInicial.condicion` en `src/data/planes.ts`; hoy dice "los primeros meses")
+- [ ] Criterio de inicio y facturación del abono durante los 14 días de la etapa inicial
+- [ ] Reemplazar las maquetas de la galería de ejemplos por piezas reales autorizadas
 - [ ] `[FACTURACIÓN: completar]` en `src/data/faq.ts`
 - [ ] Revisar el texto de `/privacidad` (es un borrador base)
 - [ ] Fotos del equipo (hoy son avatares con iniciales)

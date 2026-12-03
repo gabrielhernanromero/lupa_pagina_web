@@ -5,7 +5,7 @@ export interface PreguntaFrecuente {
 
 /** Alimenta el acordeón de #preguntas y el JSON-LD FAQPage. */
 export const faq: PreguntaFrecuente[] = [
-  { q: '¿Puedo contratar solo el marketing, sin web?', a: 'Sí. Redes Esencial e Integral funcionan sin web. Si más adelante querés una, la sumás.' },
+  { q: '¿Puedo contratar solo el marketing, sin web?', a: 'Sí. El plan Básico funciona sin web. Presencia Activa y Presencia Total suman un artículo por semana para el blog de tu sitio, así que para esos necesitás una web con blog; si todavía no la tenés, la hacemos.' },
   { q: '¿Y solo la web?', a: 'Sí. Elegís el plan, te la entregamos y el mantenimiento es opcional.' },
   { q: '¿Tengo que pagar mantenimiento sí o sí?', a: 'No. Si no lo contratás, te entregamos todos los accesos y la web queda a tu cargo. Si después necesitás cambios, los cotizamos por hora.' },
   { q: '¿A nombre de quién quedan el dominio y la web?', a: 'De tu empresa. Siempre.' },

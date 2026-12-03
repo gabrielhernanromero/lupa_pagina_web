@@ -2,14 +2,34 @@ import { siteConfig } from '@/config/site';
 import { getPublishedPosts } from '@/lib/blog/queries';
 import { casos } from '@/data/casos';
 import { faq } from '@/data/faq';
-import { extras, planes, tabsPlanes } from '@/data/planes';
+import { alcanceGestion, extras, planes, promoInicial, tabsPlanes, type Plan } from '@/data/planes';
 import { rubros } from '@/data/rubros';
 import { servicios } from '@/data/servicios';
-import { detallePlan, precioExtra, precioLabel, precioSufijo } from '@/lib/format';
+import { detallePlan, formatARS, frecuenciasTexto, precioExtra, precioLabel, precioSufijo } from '@/lib/format';
 import { buildWhatsAppUrl } from '@/lib/whatsapp';
 
 /** Se regenera al publicar desde el panel; esto es solo un respaldo. */
 export const revalidate = 3600;
+
+function precioPlan(p: Plan): string {
+  const precio = `${precioLabel(p)}${precioSufijo(p)}`;
+  if (!p.precioRegular) return precio;
+  return `${precio} (${promoInicial.etiqueta.toLowerCase()}; precio regular de referencia ${formatARS(p.precioRegular)}${precioSufijo(p)})`;
+}
+
+/** Etapa inicial, condición de la promoción, requisitos y exclusiones de los abonos de gestión digital. */
+function alcanceGestionTexto(): string[] {
+  const { etapaInicial, requisitos, exclusiones } = alcanceGestion;
+  return [
+    ...(promoInicial.condicion ? ['', `${promoInicial.etiqueta}: ${promoInicial.condicion}`] : []),
+    '',
+    `${etapaInicial.titulo}. Incluye: ${etapaInicial.items.join('; ')}. ${etapaInicial.nota}`,
+    '',
+    `${requisitos.titulo}: ${requisitos.items.join('; ')}.`,
+    '',
+    `${exclusiones.titulo}: ${exclusiones.items.join('; ')}.`,
+  ];
+}
 
 /** /llms.txt (https://llmstxt.org): resumen del sitio para modelos de lenguaje, generado desde los mismos datos de la web. */
 export async function GET() {
@@ -37,8 +57,12 @@ export async function GET() {
       '',
       ...planes
         .filter((p) => p.categoria === t.id)
-        .map((p) => `- **${p.nombre}** — ${precioLabel(p)}${precioSufijo(p)} (${detallePlan(p)}). ${p.paraQuien} Incluye: ${p.incluye.join('; ')}.${p.nota ? ` ${p.nota}` : ''}`),
+        .map(
+          (p) =>
+            `- **${p.nombre}** — ${precioPlan(p)} (${detallePlan(p)}). ${p.paraQuien} Incluye: ${[...frecuenciasTexto(p.frecuencias), ...p.incluye].join('; ')}.${p.nota ? ` ${p.nota}` : ''}`,
+        ),
       ...(t.nota ? ['', t.nota] : []),
+      ...(t.id === 'gestion' ? alcanceGestionTexto() : []),
       '',
     ]),
     '### Extras',

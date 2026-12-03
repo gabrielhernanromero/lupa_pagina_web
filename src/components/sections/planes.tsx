@@ -3,6 +3,8 @@ import { Section, SectionHeading } from '@/components/section';
 import { extras, planes, tabsPlanes, vigenciaPrecios } from '@/data/planes';
 import { precioExtra } from '@/lib/format';
 import { toPlanView } from '@/lib/plan-view';
+import { AlcanceGestion } from './alcance-gestion';
+import { EjemplosContenido } from './ejemplos-contenido';
 import { PlanesTabs, type TabView } from './planes-tabs';
 
 /**
@@ -15,6 +17,13 @@ export function Planes() {
     label: t.label,
     nota: t.nota,
     planes: planes.filter((p) => p.categoria === t.id).map(toPlanView),
+    contenido:
+      t.id === 'gestion' ? (
+        <>
+          <AlcanceGestion />
+          <EjemplosContenido />
+        </>
+      ) : undefined,
   }));
 
   return (
@@ -23,7 +32,7 @@ export function Planes() {
         id="planes-titulo"
         eyebrow="Planes"
         title="Elegí cómo arrancar"
-        text="Contratá solo la web, solo el marketing o todo junto. Armamos lo que tu empresa necesita."
+        text="Contratá la gestión mensual de tus canales, solo la web o todo junto. Armamos lo que tu empresa necesita."
         className="max-w-[680px]"
       />
 

@@ -26,16 +26,15 @@ function offer(p: Plan) {
     return { ...base, priceSpecification: { '@type': 'PriceSpecification', minPrice: p.precio, priceCurrency: 'ARS' } };
   }
   if (p.modalidad === 'mensual') {
+    const mensual = { '@type': 'UnitPriceSpecification', priceCurrency: 'ARS', unitCode: 'MON', unitText: 'mes' };
+    const precio = { ...mensual, price: p.precio };
     return {
       ...base,
       price: p.precio,
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: p.precio,
-        priceCurrency: 'ARS',
-        unitCode: 'MON',
-        unitText: 'mes',
-      },
+      // Con precio inicial promocional, el regular de referencia va como precio tachado.
+      priceSpecification: p.precioRegular
+        ? [precio, { ...mensual, price: p.precioRegular, priceType: 'https://schema.org/StrikethroughPrice' }]
+        : precio,
     };
   }
   return { ...base, price: p.precio };

@@ -1,4 +1,4 @@
-import type { Plan } from '@/data/planes';
+import type { FrecuenciaCanal, Plan } from '@/data/planes';
 
 const ars = new Intl.NumberFormat('es-AR', {
   style: 'currency',
@@ -35,4 +35,14 @@ export function detallePlan(p: Plan): string {
 export function precioExtra(p: Plan): string {
   const base = precioLabel(p);
   return p.detalle && p.precio !== null ? `${base} ${p.detalle}` : base;
+}
+
+/** Primera letra en minúscula, sin tocar siglas: "Artículos con SEO" → "artículos con SEO". */
+const minuscula = (t: string) => t.charAt(0).toLowerCase() + t.slice(1);
+
+/** "Instagram y Facebook: historias 3 por semana, reels 1 por mes" (para /llms.txt). */
+export function frecuenciasTexto(frecuencias: FrecuenciaCanal[] = []): string[] {
+  return frecuencias.map(
+    (f) => `${f.canal}: ${f.items.map((it) => `${minuscula(it.formato)} ${minuscula(it.cantidad)}`).join(', ')}`,
+  );
 }
