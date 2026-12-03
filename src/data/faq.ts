@@ -12,8 +12,8 @@ export const faq: PreguntaFrecuente[] = [
   { q: '¿Me garantizan el primer puesto en Google?', a: 'No, y desconfiá de quien lo garantice. Hacemos todo lo que depende de nosotros para que aparezcas y te mostramos los números cada mes.' },
   { q: '¿Qué es GEO?', a: 'Es preparar tu web para los buscadores con inteligencia artificial (ChatGPT, Gemini, Perplexity, las respuestas con IA de Google), para que entiendan qué hacés y puedan recomendarte.' },
   { q: '¿Cuándo se ven los resultados?', a: 'La web, en días. Google y las redes, en meses: lo que suma es la constancia. Por eso los planes mensuales tienen un mínimo de 3 meses.' },
-  // PENDIENTE: completar [FACTURACIÓN]
-  { q: '¿Cómo se paga?', a: 'Web: 50% al empezar y 50% al entregar, o en 3 pagos. Planes mensuales: por adelantado, del 1 al 10 de cada mes. Transferencia o Mercado Pago. [FACTURACIÓN: completar]' },
+  // Cuando Lupa sea monotributista, sumar acá el tipo de factura.
+  { q: '¿Cómo se paga?', a: 'Web: 50% al empezar y 50% al entregar, o en 3 pagos. Planes mensuales: por adelantado, del 1 al 10 de cada mes. Transferencia o Mercado Pago.' },
   { q: '¿Tengo que mandarles fotos y videos?', a: 'Sí: el material real de tus trabajos es lo que más confianza genera. Te decimos qué sacar y cómo, con el celular alcanza.' },
   { q: '¿Ya tengo web, la pueden mejorar?', a: 'Sí. La diagnosticamos sin cargo y te decimos si conviene mejorarla o rehacerla.' },
   { q: '¿Trabajan solo en Zona Oeste?', a: 'Estamos en Zona Oeste del Gran Buenos Aires y trabajamos con empresas de todo el país de forma remota.' },

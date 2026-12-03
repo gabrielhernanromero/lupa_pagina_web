@@ -1,84 +1,59 @@
+import Image from 'next/image';
 import { Check, Heart, MessageCircle, Play, Repeat2, Send } from 'lucide-react';
 
-import { gruposEjemplos, textoEjemplos, type EjemploContenido, type TipoEjemplo } from '@/data/ejemplos-contenido';
+import { fotosEjemplos, type EscenaFoto, type TipoEjemplo } from '@/data/ejemplos-contenido';
 import { cn } from '@/lib/utils';
 
 /**
- * Galería "Conocé cómo trabajamos": maquetas ilustrativas de los formatos de cada abono.
- * Todo es HTML/SVG (sin fotos de clientes ni logos de terceros) y cada maqueta
- * lleva la etiqueta "Ejemplo ilustrativo". Los títulos y textos alternativos
- * están en data/ejemplos-contenido.ts; acá solo el texto de relleno de cada pieza.
+ * Maquetas ilustrativas de los formatos de cada abono (HTML/SVG, sin logos de terceros).
+ * Cada una se dibuja en un lienzo fijo de ANCHO × ALTO px y se escala con CSS al ancho
+ * donde se muestre (miniatura en la tarjeta o vista ampliada), así el texto queda nítido.
+ * Los títulos y textos alternativos están en data/ejemplos-contenido.ts.
  */
-export function EjemplosContenido({ className }: { className?: string }) {
+const ANCHO = 260;
+const ALTO = 234;
+
+export function Maqueta({ tipo, alt, className }: { tipo: TipoEjemplo; alt: string; className?: string }) {
+  const Dibujo = maquetas[tipo];
   return (
     <div
-      id="ejemplos-contenido"
-      className={cn(
-        'flex scroll-mt-[90px] flex-col gap-9 rounded-[22px] border border-line bg-surface/50 p-[clamp(20px,3vw,32px)]',
-        className,
-      )}
+      role="img"
+      aria-label={alt}
+      className={cn('relative w-full overflow-hidden bg-ink', className)}
+      style={{ aspectRatio: `${ANCHO} / ${ALTO}`, containerType: 'inline-size' }}
     >
-      <div className="flex max-w-[720px] flex-col gap-2.5">
-        <p className="m-0 text-[13px] font-semibold uppercase tracking-[0.14em] text-teal">{textoEjemplos.eyebrow}</p>
-        <h3 className="m-0 font-display text-[clamp(22px,2.6vw,28px)] font-bold leading-[1.2] text-title">
-          {textoEjemplos.titulo}
-        </h3>
-        <p className="m-0 text-[15.5px] leading-[1.6]">{textoEjemplos.texto}</p>
-      </div>
-
-      {gruposEjemplos.map((g) => (
-        <section key={g.id} id={g.id} aria-labelledby={`${g.id}-titulo`} className="flex scroll-mt-[90px] flex-col gap-4">
-          <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-line pb-3">
-            <h4 id={`${g.id}-titulo`} className="m-0 font-display text-[17px] font-semibold text-title">
-              {g.titulo}
-            </h4>
-            <p className="m-0 text-[13px] text-muted">{g.planes}</p>
-          </div>
-          <div className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-[18px]">
-            {g.ejemplos.map((e) => (
-              <Ejemplo key={e.tipo} ejemplo={e} />
-            ))}
-          </div>
-        </section>
-      ))}
-    </div>
-  );
-}
-
-function Ejemplo({ ejemplo: e }: { ejemplo: EjemploContenido }) {
-  const Maqueta = maquetas[e.tipo];
-  return (
-    <figure className="m-0 flex flex-col gap-3">
       <div
-        role="img"
-        aria-label={e.alt}
-        className="relative aspect-[10/9] overflow-hidden rounded-[16px] border border-line bg-ink px-3.5 pb-3.5 pt-10"
+        className="absolute left-0 top-0 origin-top-left p-3.5"
+        // tan(atan2(a, b)) da a / b sin unidades: escala el lienzo al ancho del contenedor.
+        style={{ width: ANCHO, height: ALTO, transform: `scale(tan(atan2(100cqw, ${ANCHO}px)))` }}
       >
-        <span className="absolute left-3 top-3 rounded-full border border-line-strong bg-surface px-2 py-[3px] text-[9.5px] font-semibold uppercase tracking-[0.08em] text-body">
-          {textoEjemplos.etiqueta}
-        </span>
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-12 h-40 w-40 rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.12),transparent_70%)]"
         />
         <div className="relative h-full">
-          <Maqueta />
+          <Dibujo />
         </div>
       </div>
-      <figcaption className="flex flex-col gap-1">
-        <span className="text-[15px] font-semibold text-title">{e.titulo}</span>
-        <span className="text-[13.5px] leading-[1.5] text-body">{e.descripcion}</span>
-      </figcaption>
-    </figure>
+    </div>
   );
 }
 
 // ── Piezas comunes ─────────────────────────────────────
 
-type Escena = 'fachada' | 'incendio' | 'industrial' | 'obra';
-
-/** "Foto" de un trabajo, dibujada: no hay fotos reales ni de stock. */
-function FotoTrabajo({ escena, className }: { escena: Escena; className?: string }) {
+/**
+ * Foto de un trabajo dentro de una maqueta: la real de data/ejemplos-contenido.ts
+ * (`fotosEjemplos`) si está cargada; si no, un dibujo.
+ */
+function FotoTrabajo({ escena, className }: { escena: EscenaFoto; className?: string }) {
+  const foto = fotosEjemplos[escena];
+  if (foto) {
+    return (
+      <span className={cn('relative block h-full w-full', className)}>
+        <Image src={foto} alt="" fill sizes="(max-width: 640px) 70vw, 360px" className="object-cover" />
+      </span>
+    );
+  }
   return (
     <svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice" className={cn('block h-full w-full', className)}>
       <rect width="160" height="100" fill="#0F3242" />
@@ -172,21 +147,26 @@ function Perfil({ detalle }: { detalle: string }) {
 // ── Maquetas ───────────────────────────────────────────
 
 function GoogleNovedad() {
-  const galeria: Escena[] = ['obra', 'industrial', 'incendio', 'fachada', 'obra'];
+  const galeria: EscenaFoto[] = ['obra', 'industrial', 'incendio', 'fachada', 'obra'];
   return (
-    <div className="flex h-full flex-col gap-2.5 rounded-[10px] border border-line bg-surface-2 p-2.5">
-      <Perfil detalle="Ficha de Google · Novedad" />
-      <div className="flex gap-2.5">
-        <div className="h-[52px] w-[72px] shrink-0 overflow-hidden rounded-md">
+    <div className="flex h-full flex-col gap-2 rounded-[10px] border border-line bg-surface-2 p-2.5">
+      <Perfil detalle="Novedad en la ficha de Google · Hace 2 días" />
+      <div className="flex gap-2.5 rounded-lg border border-line bg-ink/50 p-1.5">
+        <div className="h-[70px] w-[86px] shrink-0 overflow-hidden rounded-md">
           <FotoTrabajo escena="fachada" />
         </div>
-        <div className="flex min-w-0 flex-col gap-1">
-          <span className="text-[10.5px] font-semibold leading-tight text-title">Trabajo realizado: mantenimiento de fachada</span>
-          <span className="line-clamp-2 text-[9px] leading-snug text-body">Compartimos una intervención de nuestro equipo…</span>
+        <div className="flex min-w-0 flex-col gap-[3px]">
+          <span className="text-[10px] font-semibold leading-[1.2] text-title">Trabajo realizado: mantenimiento de fachada</span>
+          <span className="line-clamp-2 text-[8.5px] leading-[1.3] text-body">
+            Limpieza y revisión de la fachada de un edificio con acceso por cuerdas.
+          </span>
+          <span className="mt-auto self-start whitespace-nowrap rounded-full bg-sky/15 px-1.5 py-[1px] text-[7.5px] font-semibold text-sky">
+            Más información
+          </span>
         </div>
       </div>
       <div className="mt-auto flex flex-col gap-1">
-        <span className="text-[8.5px] font-semibold uppercase tracking-[0.08em] text-muted">Galería de fotos</span>
+        <span className="text-[8px] font-semibold uppercase tracking-[0.08em] text-muted">Galería de fotos de la empresa</span>
         <div className="grid grid-cols-5 gap-1">
           {galeria.map((g, i) => (
             <div key={i} className="aspect-[4/3] overflow-hidden rounded-[3px]">

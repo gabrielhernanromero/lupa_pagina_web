@@ -4,7 +4,6 @@ import { extras, planes, tabsPlanes, vigenciaPrecios } from '@/data/planes';
 import { precioExtra } from '@/lib/format';
 import { toPlanView } from '@/lib/plan-view';
 import { AlcanceGestion } from './alcance-gestion';
-import { EjemplosContenido } from './ejemplos-contenido';
 import { PlanesTabs, type TabView } from './planes-tabs';
 
 /**
@@ -17,13 +16,7 @@ export function Planes() {
     label: t.label,
     nota: t.nota,
     planes: planes.filter((p) => p.categoria === t.id).map(toPlanView),
-    contenido:
-      t.id === 'gestion' ? (
-        <>
-          <AlcanceGestion />
-          <EjemplosContenido />
-        </>
-      ) : undefined,
+    contenido: t.id === 'gestion' ? <AlcanceGestion /> : undefined,
   }));
 
   return (

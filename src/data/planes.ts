@@ -1,3 +1,4 @@
+import type { TipoEjemplo } from '@/data/ejemplos-contenido';
 import { formatARS } from '@/lib/format';
 
 export type CategoriaPlan = 'gestion' | 'web' | 'mantenimiento' | 'combo' | 'extra';
@@ -39,8 +40,10 @@ export interface Plan {
    * En extras: complemento que va después del precio ("+ proveedor", "(pago único)").
    */
   detalle?: string;
-  /** id del grupo de data/ejemplos-contenido.ts: muestra el link "Ver ejemplos de contenido". */
-  ejemplos?: string;
+  /** "Ejemplos de contenido incluido": miniaturas de la tarjeta (ver data/ejemplos-contenido.ts). */
+  ejemplos?: TipoEjemplo[];
+  /** id de otro plan cuyos ejemplos también incluye (se suman en la vista ampliada). */
+  ejemplosDe?: string;
 }
 
 export type CategoriaTab = Exclude<CategoriaPlan, 'extra'>;
@@ -128,7 +131,7 @@ export const planes: Plan[] = [
     modalidad: 'mensual',
     mostrarPrecio: true,
     ctaTexto: 'Consultar por este plan',
-    ejemplos: 'ejemplos-basico',
+    ejemplos: ['google-novedad', 'carrusel-trabajo', 'historias', 'reel'],
     frecuencias: [
       {
         canal: 'Instagram y Facebook',
@@ -162,7 +165,8 @@ export const planes: Plan[] = [
     etiquetaDestacado: 'Recomendado',
     mostrarPrecio: true,
     ctaTexto: 'Consultar por este plan',
-    ejemplos: 'ejemplos-presencia-activa',
+    ejemplos: ['carrusel-educativo', 'articulo-blog', 'planificacion'],
+    ejemplosDe: 'basico',
     frecuencias: [
       {
         canal: 'Instagram y Facebook',
@@ -193,7 +197,8 @@ export const planes: Plan[] = [
     modalidad: 'mensual',
     mostrarPrecio: true,
     ctaTexto: 'Consultar por este plan',
-    ejemplos: 'ejemplos-presencia-total',
+    ejemplos: ['grilla-historias', 'linkedin', 'calendario'],
+    ejemplosDe: 'presencia-activa',
     frecuencias: [
       {
         canal: 'Instagram y Facebook',
@@ -400,5 +405,4 @@ export const extras: Plan[] = [
   { id: 'ads-email', categoria: 'extra', nombre: 'Meta Ads / Google Ads / Email marketing', paraQuien: '', precio: null, modalidad: 'unico', mostrarPrecio: true, incluye: [] },
 ];
 
-/** PENDIENTE: completar [MES AÑO] y [Precios finales / + IVA]. */
-export const vigenciaPrecios = 'Precios en pesos argentinos, vigentes a [MES AÑO]. [Precios finales / + IVA].';
+export const vigenciaPrecios = 'Precios finales en pesos argentinos, vigentes actualmente.';

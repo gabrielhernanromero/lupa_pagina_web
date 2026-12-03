@@ -59,7 +59,7 @@ En Vercel: *Project → Settings → Environment Variables*.
 | --- | --- |
 | `src/config/site.ts` | Nombre, dominio, WhatsApp, email, redes, mensajes de WhatsApp y menú |
 | `src/data/planes.ts` | Planes por categoría, notas de cada tab, precio inicial promocional (`promoInicial`), alcance de los abonos de gestión digital (`alcanceGestion`), extras y línea de vigencia de precios |
-| `src/data/ejemplos-contenido.ts` | Galería "Conocé cómo trabajamos" de los abonos: grupos por plan, títulos y textos alternativos de cada maqueta |
+| `src/data/ejemplos-contenido.ts` | "Ejemplos de contenido incluido" de los abonos: títulos, descripciones y textos alternativos de cada maqueta, y las fotos reales que se usan dentro de las maquetas (`fotosEjemplos`) |
 | `src/data/servicios.ts` | Los 4 pilares de servicio |
 | `src/data/paginas-servicios.ts` | Contenido de las páginas `/servicios/...` |
 | `src/data/rubros.ts` | Contenido de las páginas por rubro `/rubros/...` |
@@ -76,9 +76,11 @@ Formato de precios: `Intl.NumberFormat('es-AR', ARS)`. `mostrarPrecio: false` mu
 - `precio` es el precio inicial promocional y `precioRegular` el regular de referencia, que se muestra tachado con la etiqueta "Precio inicial promocional" (sin porcentajes de descuento). En el JSON-LD el regular va como `StrikethroughPrice`.
 - `promoInicial.condicion` es la vigencia de la promoción y aparece debajo de cada precio; con `null` no se publica.
 - `destacado` + `etiquetaDestacado` marcan el plan "Recomendado".
-- `frecuencias` arma la tablita de cantidades por canal y `ejemplos` el link "Ver ejemplos de contenido" a su grupo de la galería.
-- Debajo de las tarjetas (home y `/servicios/marketing-contenido`) van la etapa inicial de 14 días, qué necesitamos del cliente y qué no incluye (`alcanceGestion`), y la galería de ejemplos.
-- Las maquetas de la galería son ilustrativas, dibujadas con HTML/SVG (sin fotos ni logos de terceros) y llevan la etiqueta "Ejemplo ilustrativo". Cuando haya piezas reales autorizadas, se reemplazan en `components/sections/ejemplos-contenido.tsx`.
+- `frecuencias` arma la tablita de cantidades por canal.
+- Cada tarjeta tiene "Ejemplos de contenido incluido": miniaturas de los ejemplos del plan (`ejemplos`) que se abren en grande, con anterior/siguiente. `ejemplosDe` suma los de otro plan (Presencia Activa incluye los del Básico; Presencia Total, los de Presencia Activa) en una miniatura "+N".
+- Las maquetas están en `components/sections/maquetas-contenido.tsx`, dibujadas con HTML/SVG en un lienzo fijo de 260 × 234 px que se escala con CSS al lugar donde se muestran. Son ilustrativas (llevan "Ejemplo ilustrativo") y no se presentan como trabajos de clientes.
+- **Fotos reales dentro de las maquetas:** se copian a `public/ejemplos/` y se cargan en `fotosEjemplos` (`src/data/ejemplos-contenido.ts`), una por escena (`fachada`, `obra`, `industrial`, `incendio`). Mientras una escena no tenga foto se ve el dibujo. Solo con permiso del cliente y sin caras, logos ni datos que identifiquen.
+- Debajo de las tarjetas (home y `/servicios/marketing-contenido`) van la etapa inicial de 14 días, qué necesitamos del cliente y qué no incluye (`alcanceGestion`).
 
 ## Estructura
 
@@ -174,6 +176,7 @@ Además de lo que GA4 mide solo (visitas, origen del tráfico, dispositivo, scro
 | `form_error` | Se intentó enviar con un campo mal | `campo` |
 | `submit_form` | Formulario enviado | `necesidad` |
 | `view_plan_tab` | Cambio de pestaña en Planes | `tab` |
+| `view_ejemplo` | Se abre en grande un ejemplo de contenido de un plan | `plan`, `texto` (el ejemplo) |
 | `faq_open` | Se abre una pregunta frecuente | `pregunta` |
 | `view_section` | La visita llega a una sección (home y páginas de servicio) | `seccion` (el id: `servicios`, `planes`, `casos`, `contacto`…) |
 | `view_cta` | Se ve un llamado a la acción | `cta`: `blog` o `servicio-<id>` |
@@ -223,11 +226,11 @@ Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de evento
 - [x] Apellido de Priscila (Pachilla) en `src/data/home.ts`
 - [ ] `[LINKEDIN_PRISCILA]` en `src/data/home.ts` (`linkedin`)
 - [ ] `[LINKEDIN_LUPA]` e `[INSTAGRAM_LUPA]` en `src/config/site.ts` (`redes`)
-- [ ] `[MES AÑO]` y `[Precios finales / + IVA]` en `src/data/planes.ts` (`vigenciaPrecios`)
+- [x] Vigencia de precios en `src/data/planes.ts` (`vigenciaPrecios`): precios finales, vigentes actualmente
 - [ ] Cuántos meses dura el precio inicial promocional de los abonos (`promoInicial.condicion` en `src/data/planes.ts`; hoy dice "los primeros meses")
 - [ ] Criterio de inicio y facturación del abono durante los 14 días de la etapa inicial
-- [ ] Reemplazar las maquetas de la galería de ejemplos por piezas reales autorizadas
-- [ ] `[FACTURACIÓN: completar]` en `src/data/faq.ts`
+- [ ] Fotos reales de trabajos en `fotosEjemplos` (Priscila tiene de Iron Tower y Fire Vertical; las dos empresas dieron permiso)
+- [ ] Tipo de factura en "¿Cómo se paga?" (`src/data/faq.ts`) cuando Lupa sea monotributista
 - [ ] Revisar el texto de `/privacidad` (es un borrador base)
 - [ ] Fotos del equipo (hoy son avatares con iniciales)
 - [ ] Logo de Iron Tower (con permiso)

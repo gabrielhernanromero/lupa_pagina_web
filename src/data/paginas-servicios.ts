@@ -25,7 +25,7 @@ export interface PaginaServicio {
   mensaje: string;
   /** Muestra el caso de Iron Tower. */
   mostrarCaso?: boolean;
-  /** Muestra, debajo de los planes, el alcance de los abonos de gestión digital y los ejemplos de contenido. */
+  /** Muestra, debajo de los planes, el alcance de los abonos de gestión digital. */
   mostrarGestion?: boolean;
   /** Etiquetas del blog cuyos artículos se enlazan desde esta página. */
   etiquetasBlog: string[];

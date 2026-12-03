@@ -1,14 +1,14 @@
 'use client';
 
-import { ArrowDown } from 'lucide-react';
-
 import { CheckItem } from '@/components/section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { buttonVariants } from '@/components/ui/button';
+import type { TipoEjemplo } from '@/data/ejemplos-contenido';
 import type { FrecuenciaCanal } from '@/data/planes';
 import { trackEvent } from '@/lib/analytics';
 import { cn } from '@/lib/utils';
+import { EjemplosPlan } from './ejemplos-plan';
 
 export interface PlanView {
   id: string;
@@ -27,8 +27,10 @@ export interface PlanView {
   etiquetaDestacado: string;
   ctaTexto: string;
   mensaje: string;
-  /** Ancla de la galería de ejemplos ('' si no tiene). */
-  ejemplos: string;
+  /** "Ejemplos de contenido incluido": propios del plan y los que suma de otro plan. */
+  ejemplos: TipoEjemplo[];
+  ejemplosHeredados: TipoEjemplo[];
+  ejemplosHeredadosDe: string;
 }
 
 export interface TabView {
@@ -145,15 +147,13 @@ export function PlanCard({ plan: p }: { plan: PlanView }) {
           ))}
         </ul>
         {p.nota && <p className="m-0 text-[12.5px] leading-[1.5] text-muted">{p.nota}</p>}
-        {p.ejemplos && (
-          <a
-            href={`#${p.ejemplos}`}
-            className="inline-flex items-center gap-1.5 self-start text-sm font-semibold text-teal hover:text-sky"
-          >
-            Ver ejemplos de contenido
-            <span className="sr-only"> del plan {p.nombre}</span>
-            <ArrowDown className="h-4 w-4" aria-hidden="true" />
-          </a>
+        {p.ejemplos.length > 0 && (
+          <EjemplosPlan
+            plan={p.nombre}
+            propios={p.ejemplos}
+            heredados={p.ejemplosHeredados}
+            heredadosDe={p.ejemplosHeredadosDe}
+          />
         )}
         <WhatsAppLink
           mensaje={p.mensaje}
