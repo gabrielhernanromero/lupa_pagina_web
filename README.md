@@ -153,7 +153,7 @@ Todo lo del blog en Supabase lleva el prefijo `lupa_` (tablas `lupa_posts` y `lu
 
 ## Páginas por rubro
 
-`/rubros/trabajos-en-altura` y `/rubros/prevencion-de-incendios`: lo mismo que hacemos para cualquier pyme de servicios, contado con los clientes, las búsquedas y las señales de confianza de cada rubro. El contenido está en `src/data/rubros.ts`. Para sumar un rubro alcanza con agregarlo ahí: aparece solo en el footer, en el sitemap y en `/llms.txt`. **Cada rubro tiene que tener contenido propio** (no el mismo texto con otro nombre): Google penaliza las páginas casi iguales. Después de publicar uno nuevo, correr `npm run indexnow`.
+`/rubros/trabajos-en-altura`, `/rubros/prevencion-de-incendios`, `/rubros/control-de-plagas` y `/rubros/mantenimiento-industrial`: lo mismo que hacemos para cualquier pyme de servicios, contado con los clientes, las búsquedas y las señales de confianza de cada rubro. El contenido está en `src/data/rubros.ts`. Para sumar un rubro alcanza con agregarlo ahí: aparece solo en el footer, en el sitemap y en `/llms.txt`. **Cada rubro tiene que tener contenido propio** (no el mismo texto con otro nombre): Google penaliza las páginas casi iguales. Después de publicar uno nuevo, correr `npm run indexnow`.
 
 ## Bandeja de consultas
 
