@@ -43,10 +43,17 @@ export function Maqueta({ tipo, alt, className }: { tipo: TipoEjemplo; alt: stri
 // ── Piezas comunes ─────────────────────────────────────
 
 /** Foto real dentro de una maqueta: llena su contenedor y se recorta al centro. */
-function Foto({ src, className }: { src: string; className?: string }) {
+function Foto({ src, className, posicion }: { src: string; className?: string; posicion?: string }) {
   return (
     <span className={cn('relative block h-full w-full overflow-hidden', className)}>
-      <Image src={src} alt="" fill sizes="(max-width: 640px) 70vw, 400px" className="object-cover" />
+      <Image
+        src={src}
+        alt=""
+        fill
+        sizes="(max-width: 640px) 70vw, 400px"
+        className="object-cover"
+        style={posicion ? { objectPosition: posicion } : undefined}
+      />
     </span>
   );
 }
@@ -86,7 +93,7 @@ function Perfil({ detalle, nombre = 'Tu empresa' }: { detalle: string; nombre?: 
 // ── Maquetas ───────────────────────────────────────────
 
 function GoogleNovedad() {
-  const galeria = [fotos.incendio, fotos.matafuego, fotos.equipoAltura, fotos.equipos];
+  const galeria = [fotos.incendio, fotos.matafuego, fotos.equipoAltura, fotos.fuego];
   return (
     <div className="flex h-full flex-col gap-2 rounded-[10px] border border-line bg-surface-2 p-2.5">
       <Perfil detalle="Novedad en la ficha de Google · Hace 2 días" />
@@ -293,33 +300,40 @@ function Planificacion() {
 }
 
 function GrillaHistorias() {
-  const dias = ['L', 'M', 'M', 'J', 'V', 'S', 'D'];
-  // Original (lleno) o adaptación de una publicación del feed (con borde).
-  const patron = ['o', 'a', 'o', 'o', 'o', 'a', 'a', 'o', 'o', 'o', 'a', 'o', 'o', 'o', 'a', 'a', 'o', 'o', 'o', 'a', 'o'];
+  // Una historia por día (de unas 3), con piezas y fotos reales: originales y adaptaciones de publicaciones.
+  const semana: { dia: string; src: string; adaptacion?: boolean }[] = [
+    { dia: 'Lun', src: piezas.historias[0].src },
+    { dia: 'Mar', src: fotos.matafuego },
+    { dia: 'Mié', src: piezas.educativo.src, adaptacion: true },
+    { dia: 'Jue', src: fotos.incendio },
+    { dia: 'Vie', src: piezas.historias[1].src },
+    { dia: 'Sáb', src: piezas.publicaciones[1].src, adaptacion: true },
+    { dia: 'Dom', src: fotos.equipoAltura },
+  ];
   return (
-    <div className="flex h-full flex-col gap-2">
-      <div className="grid flex-1 grid-cols-7 gap-1.5">
-        {dias.map((d, i) => (
-          <div key={i} className="flex flex-col items-center gap-1">
-            <span className="text-[8.5px] font-semibold text-muted">{d}</span>
-            {[0, 1, 2].map((j) => (
-              <span
-                key={j}
-                className={cn(
-                  'w-full flex-1 rounded-[4px]',
-                  patron[i * 3 + j] === 'o' ? 'bg-gradient-to-b from-teal/70 to-sky/40' : 'border border-teal/50 bg-teal/[0.06]',
-                )}
-              />
+    <div className="grid h-full grid-cols-4 grid-rows-2 gap-1.5">
+      {semana.map((h) => (
+        <div key={h.dia} className="relative overflow-hidden rounded-md border border-line-strong bg-ink">
+          <Image src={h.src} alt="" fill sizes="(max-width: 640px) 25vw, 140px" className="object-cover" />
+          <span className="absolute inset-x-1 top-1 flex gap-[2px]">
+            {[0, 1, 2].map((i) => (
+              <span key={i} className="h-[2px] flex-1 rounded-full bg-white/85" />
             ))}
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-x-3 gap-y-1 text-[8.5px] text-body">
-        <span className="flex items-center gap-1">
-          <span className="h-2 w-2 rounded-[2px] bg-gradient-to-b from-teal/70 to-sky/40" /> Original
-        </span>
-        <span className="flex items-center gap-1">
-          <Repeat2 className="h-2.5 w-2.5 text-teal" /> Adaptación del feed
+          </span>
+          <span className="absolute bottom-1 left-1 rounded bg-ink/85 px-1 py-[1px] text-[7px] font-bold text-title">{h.dia}</span>
+          {h.adaptacion && (
+            <span className="absolute bottom-1 right-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-ink/85">
+              <Repeat2 className="h-2 w-2 text-teal" />
+            </span>
+          )}
+        </div>
+      ))}
+      <div className="flex flex-col justify-center gap-1.5 rounded-md border border-dashed border-teal/40 bg-teal/[0.05] p-1.5">
+        <span className="font-display text-[15px] font-bold leading-none text-teal">×3</span>
+        <span className="text-[7.5px] leading-[1.3] text-body">historias por día</span>
+        <span className="flex items-start gap-1 text-[7px] leading-tight text-body">
+          <Repeat2 className="mt-px h-2 w-2 shrink-0 text-teal" />
+          <span>adaptación del feed</span>
         </span>
       </div>
     </div>
@@ -334,7 +348,7 @@ function LinkedInPost() {
         Antes de cada trabajo revisamos el equipo: matafuegos, botiquín y señalización, listos para salir…
       </span>
       <div className="min-h-0 flex-1 overflow-hidden rounded-md">
-        <Foto src={fotos.equipos} />
+        <Foto src={fotos.matafuego} posicion="50% 30%" />
       </div>
       <div className="flex items-center justify-between px-1 text-muted">
         <Heart className="h-3 w-3" />

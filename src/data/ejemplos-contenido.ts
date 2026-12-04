@@ -55,7 +55,7 @@ export const piezas = {
 export const fotos = {
   incendio: '/ejemplos/foto-incendio-camara-termica.jpg',
   matafuego: '/ejemplos/foto-matafuego-de-carro.jpg',
-  equipos: '/ejemplos/foto-equipos-de-seguridad.jpg',
+  fuego: '/ejemplos/foto-fuego-practica.jpg',
   equipoAltura: '/ejemplos/foto-equipo-de-altura.jpg',
 };
 
@@ -115,13 +115,13 @@ export const ejemplos: Record<TipoEjemplo, EjemploContenido> = {
     titulo: 'Historias todos los días',
     tituloCorto: 'Historias diarias',
     descripcion: 'Unas 3 por día, combinando piezas originales con adaptaciones de las publicaciones y reels.',
-    alt: 'Ejemplo ilustrativo de una grilla semanal de historias: siete días con tres historias cada uno.',
+    alt: 'Ejemplo ilustrativo de una semana de historias, una por día, con piezas y fotos reales de Iron Tower y Fire Vertical: unas 3 por día, entre originales y adaptaciones de publicaciones.',
   },
   linkedin: {
     titulo: 'Publicación en LinkedIn',
     tituloCorto: 'LinkedIn',
     descripcion: 'Una por semana en el perfil de la empresa, con un tono pensado para otras empresas.',
-    alt: 'Ejemplo ilustrativo de una publicación en el perfil de LinkedIn de una empresa, con texto y una foto de equipos de seguridad listos para un trabajo.',
+    alt: 'Ejemplo ilustrativo de una publicación en el perfil de LinkedIn de una empresa, con texto sobre la revisión del equipo y la foto de un matafuego de carro.',
   },
   calendario: {
     titulo: 'Calendario en Meta Business Suite',
