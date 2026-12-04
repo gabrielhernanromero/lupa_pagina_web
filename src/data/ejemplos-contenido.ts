@@ -47,7 +47,8 @@ export const piezas = {
     { src: '/ejemplos/iron-tower-historia-incendio.jpg', ancho: 941, alto: 1672, cliente: 'Iron Tower' },
     { src: '/ejemplos/fire-vertical-historia-matafuego.jpg', ancho: 1080, alto: 1920, cliente: 'Fire Vertical' },
   ],
-  blog: { src: '/casos/iron-tower/blog-escritorio.jpg', ancho: 1440, alto: 750, cliente: 'Iron Tower', ruta: 'irontowerarg.com/blog' },
+  blog: { src: '/ejemplos/iron-tower-blog-articulos.jpg', ancho: 1015, alto: 775, cliente: 'Iron Tower', barra: 'irontowerarg.com/blog' },
+  calendario: { src: '/ejemplos/iron-tower-calendario-meta.jpg', ancho: 1432, alto: 887, cliente: 'Iron Tower', barra: 'Meta Business Suite' },
 };
 
 /** Fotos reales de trabajos para usar dentro de las maquetas. */
@@ -100,8 +101,8 @@ export const ejemplos: Record<TipoEjemplo, EjemploContenido> = {
     titulo: 'Artículos para el blog de tu web',
     tituloCorto: 'Blog',
     descripcion:
-      'Un artículo por semana, redactado con orientación SEO sobre tus servicios, trabajos y rubro. Este es el blog que armamos y mantenemos para Iron Tower.',
-    alt: 'Blog real de Iron Tower hecho por Lupa: "Novedades y trabajos realizados", con filtros por tema como capacitación, fachadas, incendios y trabajos en altura.',
+      'Un artículo por semana, redactado con orientación SEO sobre tus servicios, trabajos y rubro. Estos son algunos de los que publicamos en el blog de Iron Tower.',
+    alt: 'Artículos reales del blog de Iron Tower escritos por Lupa: puntos de anclaje seguros, capacitación en trabajos en altura, mantenimiento de alcantarillas, inspecciones digitales, prevención de inundaciones y controles en chimeneas industriales.',
     real: { cliente: 'Iron Tower' },
   },
   planificacion: {
@@ -123,10 +124,12 @@ export const ejemplos: Record<TipoEjemplo, EjemploContenido> = {
     alt: 'Ejemplo ilustrativo de una publicación en el perfil de LinkedIn de una empresa, con texto y una foto de equipos de seguridad listos para un trabajo.',
   },
   calendario: {
-    titulo: 'Calendario multicanal',
+    titulo: 'Calendario en Meta Business Suite',
     tituloCorto: 'Calendario',
-    descripcion: 'Redes, Google, blog y LinkedIn coordinados en un mismo calendario mensual.',
-    alt: 'Ejemplo ilustrativo de un calendario mensual de contenidos con publicaciones de Instagram y Facebook, Google, blog y LinkedIn marcadas por día.',
+    descripcion:
+      'Publicaciones, historias y reels de Instagram y Facebook programados semana a semana en el planificador de Meta Business Suite. Esta es una semana de Iron Tower.',
+    alt: 'Captura real del planificador de Meta Business Suite de Iron Tower: una semana de octubre con publicaciones, historias y reels de Instagram y Facebook programados por día y por hora.',
+    real: { cliente: 'Iron Tower' },
   },
 };
 

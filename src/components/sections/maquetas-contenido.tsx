@@ -231,8 +231,8 @@ function Reel() {
   );
 }
 
-function BlogReal() {
-  const b = piezas.blog;
+/** Captura real (web o herramienta) dentro de una ventana. */
+function CapturaReal({ captura }: { captura: Pieza & { barra: string } }) {
   return (
     <div className="flex h-full items-center">
       <div className="w-full overflow-hidden rounded-[10px] border border-line bg-surface-2">
@@ -240,14 +240,22 @@ function BlogReal() {
           {[0, 1, 2].map((i) => (
             <span key={i} className="h-1.5 w-1.5 rounded-full bg-white/20" />
           ))}
-          <span className="ml-1.5 truncate rounded-full bg-ink/70 px-2 py-[1px] text-[7.5px] text-muted">{b.ruta}</span>
+          <span className="ml-1.5 truncate rounded-full bg-ink/70 px-2 py-[1px] text-[7.5px] text-muted">{captura.barra}</span>
         </div>
-        <div className="relative aspect-[16/10] w-full">
-          <Image src={b.src} alt="" fill sizes="(max-width: 640px) 80vw, 480px" className="object-cover object-top" />
+        <div className="relative w-full" style={{ aspectRatio: `${captura.ancho} / ${captura.alto}` }}>
+          <Image src={captura.src} alt="" fill sizes="(max-width: 640px) 90vw, 560px" className="object-cover object-top" />
         </div>
       </div>
     </div>
   );
+}
+
+function BlogReal() {
+  return <CapturaReal captura={piezas.blog} />;
+}
+
+function CalendarioReal() {
+  return <CapturaReal captura={piezas.calendario} />;
 }
 
 type Canal = 'redes' | 'google' | 'blog' | 'linkedin';
@@ -338,52 +346,6 @@ function LinkedInPost() {
   );
 }
 
-function Calendario() {
-  // Canales de cada día del mes (35 celdas: arranca un miércoles).
-  const plan: Canal[][] = Array.from({ length: 35 }, (_, i) => {
-    const dia = i - 1;
-    if (dia < 1 || dia > 31) return [];
-    const semana = i % 7;
-    const c: Canal[] = ['google'];
-    if (semana !== 6) c.push('redes');
-    if (semana === 3) c.push('blog');
-    if (semana === 1) c.push('linkedin');
-    return c;
-  });
-  return (
-    <div className="flex h-full flex-col gap-1.5">
-      <div className="grid grid-cols-7 gap-[3px] text-center text-[7.5px] font-semibold text-muted">
-        {['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((d, i) => (
-          <span key={i}>{d}</span>
-        ))}
-      </div>
-      <div className="grid flex-1 grid-cols-7 grid-rows-5 gap-[3px]">
-        {plan.map((c, i) => (
-          <div
-            key={i}
-            className={cn('flex flex-col gap-[3px] rounded-[3px] px-[3px] py-[2px]', c.length ? 'bg-surface-2' : 'bg-transparent')}
-          >
-            {c.length > 0 && <span className="text-[6.5px] leading-none text-muted">{i - 1}</span>}
-            <span className="flex flex-wrap gap-[2px]">
-              {c.map((canal) => (
-                <span key={canal} className={cn('h-[5px] w-[5px] rounded-full', canales[canal].clase)} />
-              ))}
-            </span>
-          </div>
-        ))}
-      </div>
-      <div className="flex flex-wrap gap-x-2.5 gap-y-0.5 text-[8px] text-body">
-        {(Object.keys(canales) as Canal[]).map((k) => (
-          <span key={k} className="flex items-center gap-1">
-            <span className={cn('h-[6px] w-[6px] rounded-full', canales[k].clase)} />
-            {canales[k].label}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 const maquetas: Record<TipoEjemplo, () => React.ReactNode> = {
   'google-novedad': GoogleNovedad,
   publicacion: PublicacionesReales,
@@ -394,5 +356,5 @@ const maquetas: Record<TipoEjemplo, () => React.ReactNode> = {
   planificacion: Planificacion,
   'grilla-historias': GrillaHistorias,
   linkedin: LinkedInPost,
-  calendario: Calendario,
+  calendario: CalendarioReal,
 };
