@@ -131,7 +131,7 @@ export const planes: Plan[] = [
     modalidad: 'mensual',
     mostrarPrecio: true,
     ctaTexto: 'Consultar por este plan',
-    ejemplos: ['google-novedad', 'carrusel-trabajo', 'historias', 'reel'],
+    ejemplos: ['google-novedad', 'publicacion', 'historias', 'reel'],
     frecuencias: [
       {
         canal: 'Instagram y Facebook',
@@ -165,7 +165,7 @@ export const planes: Plan[] = [
     etiquetaDestacado: 'Recomendado',
     mostrarPrecio: true,
     ctaTexto: 'Consultar por este plan',
-    ejemplos: ['carrusel-educativo', 'articulo-blog', 'planificacion'],
+    ejemplos: ['contenido-educativo', 'articulo-blog', 'planificacion'],
     ejemplosDe: 'basico',
     frecuencias: [
       {

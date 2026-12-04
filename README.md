@@ -59,7 +59,7 @@ En Vercel: *Project → Settings → Environment Variables*.
 | --- | --- |
 | `src/config/site.ts` | Nombre, dominio, WhatsApp, email, redes, mensajes de WhatsApp y menú |
 | `src/data/planes.ts` | Planes por categoría, notas de cada tab, precio inicial promocional (`promoInicial`), alcance de los abonos de gestión digital (`alcanceGestion`), extras y línea de vigencia de precios |
-| `src/data/ejemplos-contenido.ts` | "Ejemplos de contenido incluido" de los abonos: títulos, descripciones y textos alternativos de cada maqueta, y las fotos reales que se usan dentro de las maquetas (`fotosEjemplos`) |
+| `src/data/ejemplos-contenido.ts` | "Ejemplos de contenido incluido" de los abonos: títulos, descripciones y textos alternativos, piezas reales de clientes (`piezas`) y fotos reales para las maquetas (`fotos`) |
 | `src/data/servicios.ts` | Los 4 pilares de servicio |
 | `src/data/paginas-servicios.ts` | Contenido de las páginas `/servicios/...` |
 | `src/data/rubros.ts` | Contenido de las páginas por rubro `/rubros/...` |
@@ -78,8 +78,10 @@ Formato de precios: `Intl.NumberFormat('es-AR', ARS)`. `mostrarPrecio: false` mu
 - `destacado` + `etiquetaDestacado` marcan el plan "Recomendado".
 - `frecuencias` arma la tablita de cantidades por canal.
 - Cada tarjeta tiene "Ejemplos de contenido incluido": miniaturas de los ejemplos del plan (`ejemplos`) que se abren en grande, con anterior/siguiente. `ejemplosDe` suma los de otro plan (Presencia Activa incluye los del Básico; Presencia Total, los de Presencia Activa) en una miniatura "+N".
-- Las maquetas están en `components/sections/maquetas-contenido.tsx`, dibujadas con HTML/SVG en un lienzo fijo de 260 × 234 px que se escala con CSS al lugar donde se muestran. Son ilustrativas (llevan "Ejemplo ilustrativo") y no se presentan como trabajos de clientes.
-- **Fotos reales dentro de las maquetas:** se copian a `public/ejemplos/` y se cargan en `fotosEjemplos` (`src/data/ejemplos-contenido.ts`), una por escena (`fachada`, `obra`, `industrial`, `incendio`). Mientras una escena no tenga foto se ve el dibujo. Solo con permiso del cliente y sin caras, logos ni datos que identifiquen.
+- Hay dos clases de ejemplo (en `components/sections/maquetas-contenido.tsx`, sobre un lienzo fijo de 260 × 234 px que se escala con CSS):
+  - **Piezas reales** de Iron Tower y Fire Vertical (publicaciones, historias, contenido educativo y el blog), con su permiso. Llevan la etiqueta "Pieza real · cliente" y la miniatura dice "Real".
+  - **Maquetas** (novedad de Google, reel, planificación, historias diarias, LinkedIn y calendario), con fotos reales de trabajos adentro. Llevan "Ejemplo ilustrativo".
+- Las imágenes están en `public/ejemplos/`, optimizadas. Las fotos de las maquetas son recortes sin caras, nombres ni marcas de terceros. El material original está en el Drive de Lupa (carpetas "Iron Tower/planes" y "Fire Vertical").
 - Debajo de las tarjetas (home y `/servicios/marketing-contenido`) van la etapa inicial de 14 días, qué necesitamos del cliente y qué no incluye (`alcanceGestion`).
 
 ## Estructura
@@ -229,7 +231,7 @@ Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de evento
 - [x] Vigencia de precios en `src/data/planes.ts` (`vigenciaPrecios`): precios finales, vigentes actualmente
 - [ ] Cuántos meses dura el precio inicial promocional de los abonos (`promoInicial.condicion` en `src/data/planes.ts`; hoy dice "los primeros meses")
 - [ ] Criterio de inicio y facturación del abono durante los 14 días de la etapa inicial
-- [ ] Fotos reales de trabajos en `fotosEjemplos` (Priscila tiene de Iron Tower y Fire Vertical; las dos empresas dieron permiso)
+- [x] Piezas y fotos reales de Iron Tower y Fire Vertical en los ejemplos de los planes (con permiso de las dos empresas)
 - [ ] Tipo de factura en "¿Cómo se paga?" (`src/data/faq.ts`) cuando Lupa sea monotributista
 - [ ] Revisar el texto de `/privacidad` (es un borrador base)
 - [ ] Fotos del equipo (hoy son avatares con iniciales)

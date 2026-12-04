@@ -51,6 +51,11 @@ export function EjemplosPlan({ plan, propios, heredados, heredadosDe }: Ejemplos
             >
               <span className="relative block overflow-hidden rounded-[10px] border border-line transition-colors group-hover:border-teal/50">
                 <Maqueta tipo={tipo} alt={ejemplos[tipo].alt} />
+                {ejemplos[tipo].real && (
+                  <span className="absolute left-1.5 top-1.5 rounded-full bg-teal px-1.5 py-[2px] text-[9.5px] font-bold uppercase tracking-[0.06em] text-ink">
+                    Real
+                  </span>
+                )}
                 <span className="absolute bottom-1.5 right-1.5 flex h-6 w-6 items-center justify-center rounded-md bg-ink/85 text-title opacity-0 transition-opacity group-hover:opacity-100 group-focus-visible:opacity-100">
                   <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
                 </span>
@@ -91,9 +96,15 @@ export function EjemplosPlan({ plan, propios, heredados, heredadosDe }: Ejemplos
             {actual && abierto !== null && (
               <>
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 pr-12">
-                  <span className="rounded-full border border-line-strong px-2.5 py-[3px] text-[11px] font-semibold uppercase tracking-[0.08em] text-body">
-                    {textoEjemplos.etiqueta}
-                  </span>
+                  {ejemplos[actual].real ? (
+                    <span className="rounded-full bg-teal px-2.5 py-[3px] text-[11px] font-bold uppercase tracking-[0.08em] text-ink">
+                      {textoEjemplos.etiquetaReal} · {ejemplos[actual].real?.cliente}
+                    </span>
+                  ) : (
+                    <span className="rounded-full border border-line-strong px-2.5 py-[3px] text-[11px] font-semibold uppercase tracking-[0.08em] text-body">
+                      {textoEjemplos.etiqueta}
+                    </span>
+                  )}
                   <span className="text-[13px] text-muted">
                     Plan {plan} · {abierto + 1} de {todos.length}
                   </span>
