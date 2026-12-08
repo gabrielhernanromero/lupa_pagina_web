@@ -37,3 +37,6 @@ next-env.d.ts
 
 # capturas de pruebas locales
 /.playwright-mcp/
+
+# imágenes de prueba generadas con IA (mcp-image)
+/assets/ia/
