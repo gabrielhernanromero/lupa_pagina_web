@@ -39,6 +39,11 @@ export interface Caso {
   /** Página por rubro relacionada. */
   rubroId?: string;
   mensaje: string;
+  /**
+   * Opinión del cliente, con su nombre y cargo. Solo con su permiso y con sus palabras textuales:
+   * mientras no esté, no se muestra nada.
+   */
+  testimonio?: { texto: string; nombre: string; cargo: string };
 }
 
 /** Iron Tower dio permiso para mostrar su caso y sus imágenes (confirmado por Gabriel, 03/12/2026). */
@@ -55,7 +60,7 @@ export const casos: Caso[] = [
 
     metaTitulo: 'Caso Iron Tower: web y presencia digital para trabajos en altura',
     metaDescripcion:
-      'Cómo armamos la web, el blog, Google y las redes de Iron Tower, empresa de trabajos en altura certificada IRATA. A los 4 meses llegó una consulta para cotizar en una licitación, sin publicidad paga.',
+      'Cómo armamos la web, el blog, Google y las redes de Iron Tower, empresa de trabajos en altura. A los 4 meses, un pedido para cotizar en una licitación.',
     h1: 'Iron Tower: de no tener presencia digital a cotizar en una licitación',
     intro:
       'Iron Tower hace trabajos en altura con certificación IRATA: montaje de torres de telecomunicaciones, líneas de anclaje, limpieza de fachadas, prevención de incendios, capacitaciones y rescate, para consorcios e industrias de todo el país. Tenían buen trabajo y buena cartera, pero cuando alguien los buscaba en internet no había nada que lo mostrara.',

@@ -9,7 +9,7 @@ import { avisarConsulta } from '@/lib/mail';
 
 /**
  * Recibe las consultas del formulario de contacto (público).
- * El formulario igual abre WhatsApp: esto es para que ninguna consulta se pierda.
+ * Desde el 08/12/2026 el formulario no abre WhatsApp: la consulta queda acá y avisa por mail (SMTP_PASS).
  */
 
 const VENTANA_MIN = 10;

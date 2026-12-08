@@ -1,5 +1,6 @@
 import { Reveal } from '@/components/motion/reveal';
 import { Section, SectionHeading } from '@/components/section';
+import { MasEnCelular } from '@/components/ui/mas-en-celular';
 import { extras, planes, tabsPlanes, vigenciaPrecios } from '@/data/planes';
 import { precioExtra } from '@/lib/format';
 import { toPlanView } from '@/lib/plan-view';
@@ -33,14 +34,16 @@ export function Planes() {
 
       <Reveal className="flex flex-col gap-[18px] rounded-[20px] border border-line bg-surface p-7">
         <h3 className="m-0 font-display text-[19px] font-semibold text-title">Extras</h3>
-        <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-x-10">
-          {extras.map((x) => (
-            <div key={x.id} className="flex justify-between gap-4 border-b border-line-soft py-[11px] text-sm">
-              <dt className="text-list">{x.nombre}</dt>
-              <dd className="m-0 shrink-0 text-right font-semibold text-title">{precioExtra(x)}</dd>
-            </div>
-          ))}
-        </dl>
+        <MasEnCelular etiqueta={`Ver los ${extras.length} extras y sus precios`}>
+          <dl className="m-0 grid grid-cols-[repeat(auto-fit,minmax(min(100%,380px),1fr))] gap-x-10">
+            {extras.map((x) => (
+              <div key={x.id} className="flex justify-between gap-4 border-b border-line-soft py-[11px] text-sm">
+                <dt className="text-list">{x.nombre}</dt>
+                <dd className="m-0 shrink-0 text-right font-semibold text-title">{precioExtra(x)}</dd>
+              </div>
+            ))}
+          </dl>
+        </MasEnCelular>
       </Reveal>
 
       <p className="m-0 text-[13px] text-muted">{vigenciaPrecios}</p>

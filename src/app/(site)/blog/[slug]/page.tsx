@@ -4,6 +4,7 @@ import { notFound } from 'next/navigation';
 
 import { ArticleHeader } from '@/components/blog/article-header';
 import { BlogCta } from '@/components/blog/blog-cta';
+import { BlogCtaMedio } from '@/components/blog/blog-cta-medio';
 import { PostCard } from '@/components/blog/post-card';
 import { ReadingProgress } from '@/components/blog/reading-progress';
 import { BlockRenderer } from '@/components/blog/renderer/block-renderer';
@@ -15,6 +16,7 @@ import { formatPostDate, postPlainText, readingMinutes } from '@/lib/blog/format
 import { optimizarImagenesHtml } from '@/lib/blog/imagenes-html';
 import { getPublishedPost, getPublishedSlugs, getRelatedPosts } from '@/lib/blog/queries';
 import { serializeJsonLd } from '@/lib/jsonld';
+import { tituloSeo } from '@/lib/seo';
 
 /** Se regenera al guardar desde el panel; esto es solo un respaldo. */
 export const revalidate = 3600;
@@ -37,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const description = post.excerpt || postPlainText(post).slice(0, 155);
   const url = `${siteConfig.url}/blog/${post.slug}`;
   return {
-    title: post.title,
+    title: tituloSeo(post.title),
     description,
     alternates: { canonical: `/blog/${post.slug}` },
     openGraph: {
@@ -118,7 +120,7 @@ export default async function BlogPostPage({ params }: Props) {
 
       <article>
         {structure ? (
-          <BlockRenderer structure={structure} blocks={blocks} meta={meta} />
+          <BlockRenderer structure={structure} blocks={blocks} meta={meta} intermedio={<BlogCtaMedio title={post.title} />} />
         ) : (
           <>
             <ArticleHeader {...meta} image={post.cover_image} />

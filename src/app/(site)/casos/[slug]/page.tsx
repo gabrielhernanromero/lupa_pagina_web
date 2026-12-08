@@ -1,19 +1,20 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
 
 import { WhatsApp } from '@/components/brand/icons';
+import { CapturaNavegador, MontajeCaso } from '@/components/casos/capturas';
 import { Reveal } from '@/components/motion/reveal';
 import { Section, SectionHeading } from '@/components/section';
 import { buttonVariants } from '@/components/ui/button';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { siteConfig } from '@/config/site';
-import { casos, getCaso, type CapturaCaso } from '@/data/casos';
+import { casos, getCaso } from '@/data/casos';
 import { getRubro } from '@/data/rubros';
 import { serializeJsonLd } from '@/lib/jsonld';
 import { cn } from '@/lib/utils';
+import { tituloSeo } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const url = `${siteConfig.url}/casos/${caso.id}`;
   const imagen = caso.capturas[0];
   return {
-    title: caso.metaTitulo,
+    title: tituloSeo(caso.metaTitulo),
     description: caso.metaDescripcion,
     alternates: { canonical: `/casos/${caso.id}` },
     openGraph: {
@@ -48,46 +49,6 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Captura dentro de una ventana de navegador. */
-function Navegador({ captura, preload, className }: { captura: CapturaCaso; preload?: boolean; className?: string }) {
-  return (
-    <div className={cn('overflow-hidden rounded-[14px] border border-line-strong bg-surface-2 shadow-mock', className)}>
-      <div className="flex items-center gap-1.5 border-b border-line px-3.5 py-2.5" aria-hidden="true">
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="h-2.5 w-2.5 rounded-full bg-white/15" />
-        <span className="ml-2 truncate rounded-full bg-ink/70 px-3 py-1 text-[12px] text-muted">{captura.ruta}</span>
-      </div>
-      <Image
-        src={captura.src}
-        width={captura.ancho}
-        height={captura.alto}
-        alt={captura.alt}
-        sizes="(max-width: 1160px) 100vw, 1000px"
-        preload={preload}
-        className="block h-auto w-full"
-      />
-    </div>
-  );
-}
-
-/** Captura dentro de un marco de celular. */
-function Celular({ captura, className }: { captura: CapturaCaso; className?: string }) {
-  return (
-    <div className={cn('overflow-hidden rounded-[26px] border-[6px] border-[#1B2436] bg-ink shadow-mock', className)}>
-      <Image
-        src={captura.src}
-        width={captura.ancho}
-        height={captura.alto}
-        alt={captura.alt}
-        sizes="240px"
-        loading="eager"
-        className="block h-auto w-full"
-      />
-    </div>
-  );
-}
-
 export default async function CasoPage({ params }: Props) {
   const caso = getCaso((await params).slug);
   if (!caso) notFound();
@@ -95,9 +56,9 @@ export default async function CasoPage({ params }: Props) {
   const url = `${siteConfig.url}/casos/${caso.id}`;
   const orgId = `${siteConfig.url}/#organizacion`;
   const rubro = caso.rubroId ? getRubro(caso.rubroId) : undefined;
+  // Las capturas del montaje de arriba (la primera de compu y la del celular) no se repiten abajo.
   const principal = caso.capturas.find((c) => c.formato === 'escritorio');
-  const celular = caso.capturas.find((c) => c.formato === 'celular');
-  const resto = caso.capturas.filter((c) => c !== principal && c !== celular);
+  const resto = caso.capturas.filter((c) => c !== principal && c.formato !== 'celular');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -181,17 +142,7 @@ export default async function CasoPage({ params }: Props) {
           </div>
 
           {/* Captura principal + celular */}
-          {principal && (
-            <div className="relative mt-6 pb-[clamp(24px,6vw,56px)] pr-[clamp(0px,6vw,72px)]">
-              <Navegador captura={principal} preload />
-              {celular && (
-                <Celular
-                  captura={celular}
-                  className="absolute bottom-0 right-0 w-[clamp(110px,22%,230px)]"
-                />
-              )}
-            </div>
-          )}
+          <MontajeCaso capturas={caso.capturas} preload className="mt-6" />
         </div>
       </section>
 
@@ -247,7 +198,7 @@ export default async function CasoPage({ params }: Props) {
             {resto.map((c, i) => (
               <Reveal key={c.src} index={i}>
                 <figure className="m-0 flex flex-col gap-3">
-                  <Navegador captura={c} />
+                  <CapturaNavegador captura={c} />
                   <figcaption className="text-[14px] text-muted">{c.titulo}</figcaption>
                 </figure>
               </Reveal>

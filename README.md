@@ -159,7 +159,7 @@ Todo lo del blog en Supabase lleva el prefijo `lupa_` (tablas `lupa_posts` y `lu
 
 ## Bandeja de consultas
 
-El formulario de contacto guarda cada consulta en Supabase (`lupa_consultas`) y además abre WhatsApp como antes. En `/admin/consultas` se ven todas, se responden por WhatsApp con un clic, se marcan como respondidas o archivadas y se les agrega una nota interna. Si está `SMTP_PASS`, cada consulta nueva también llega por mail. Freno de spam: campo trampa invisible, tiempo mínimo de llenado y hasta 5 envíos cada 10 minutos por conexión (sin guardar la IP).
+El formulario de contacto (nombre, WhatsApp y qué necesita) es para quien prefiere que le escribamos nosotros: guarda cada consulta en Supabase (`lupa_consultas`) y no abre WhatsApp (desde el 08/12/2026; quien quiere escribir primero tiene los botones de WhatsApp). En `/admin/consultas` se ven todas, se responden por WhatsApp con un clic, se marcan como respondidas o archivadas y se les agrega una nota interna. Si está `SMTP_PASS`, cada consulta nueva también llega por mail. Freno de spam: campo trampa invisible, tiempo mínimo de llenado y hasta 5 envíos cada 10 minutos por conexión (sin guardar la IP).
 
 ## Usuarios
 
@@ -173,7 +173,7 @@ Además de lo que GA4 mide solo (visitas, origen del tráfico, dispositivo, scro
 
 | Evento | Cuándo | Parámetros |
 | --- | --- | --- |
-| `click_whatsapp` | Clic en cualquier botón de WhatsApp | `origen`: `header` · `hero` · `plan` · `casos` · `footer` · `flotante` · `formulario` · `404` · `blog` · `servicio` · `rubro` (y `plan`, `servicio` o `rubro` según de dónde viene) |
+| `click_whatsapp` | Clic en cualquier botón de WhatsApp | `origen`: `header` · `hero` · `plan` · `casos` · `footer` · `flotante` · `formulario` · `contacto` · `404` · `blog` · `blog_medio` · `servicio` · `rubro` (y `plan`, `servicio` o `rubro` según de dónde viene) |
 | `form_start` | Primera vez que se toca un campo del formulario | — |
 | `form_error` | Se intentó enviar con un campo mal | `campo` |
 | `submit_form` | Formulario enviado | `necesidad` |
@@ -240,6 +240,10 @@ Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de evento
 - [x] Configuración de GA4 (retención 14 meses, eventos clave, 22 dimensiones, vínculo con Search Console)
 - [x] Search Console (propiedad de dominio, TXT en Hostinger) con sitemap enviado, y Bing Webmaster importado
 - [ ] Tráfico interno en GA4 (IPs del equipo), opcional
+- [ ] Probar el formulario de contacto en la web publicada y confirmar que llega el aviso a contacto@ (hace falta `SMTP_PASS` en Vercel). Desde el 08/12 el formulario ya no abre WhatsApp: si el mail no llega, la consulta solo queda en la bandeja del panel
+- [ ] Testimonio de Iron Tower: una o dos frases textuales del dueño, con nombre, cargo y permiso, en `testimonio` de `src/data/casos.ts` (se muestra solo cuando está cargado)
+- [ ] Segundo caso (Fire Vertical): permiso para mostrarlo como caso y un resultado concreto con fecha
+- [ ] Perfil de Negocio de Lupa en Google, y pedirles reseñas a Iron Tower y Fire Vertical
 
 ## Fase 2
 

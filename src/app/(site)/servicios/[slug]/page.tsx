@@ -15,6 +15,7 @@ import { Proceso } from '@/components/sections/proceso';
 import { iconosServicio } from '@/components/sections/servicios';
 import { buttonVariants } from '@/components/ui/button';
 import { WhatsAppLink } from '@/components/whatsapp-link';
+import { CasoResumen } from '@/components/casos/caso-resumen';
 import { siteConfig } from '@/config/site';
 import { casos } from '@/data/casos';
 import { getPaginaServicio, paginasServicios } from '@/data/paginas-servicios';
@@ -25,6 +26,7 @@ import { precioExtra } from '@/lib/format';
 import { serializeJsonLd } from '@/lib/jsonld';
 import { toPlanView } from '@/lib/plan-view';
 import { cn } from '@/lib/utils';
+import { tituloSeo } from '@/lib/seo';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -49,7 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { pagina } = datos;
   const url = `${siteConfig.url}/servicios/${pagina.id}`;
   return {
-    title: pagina.metaTitulo,
+    title: tituloSeo(pagina.metaTitulo),
     description: pagina.metaDescripcion,
     alternates: { canonical: `/servicios/${pagina.id}` },
     openGraph: {
@@ -257,23 +259,7 @@ export default async function ServicioPage({ params }: Props) {
       {caso && (
         <Section containerClassName="gap-8" aria-labelledby="caso-titulo">
           <SectionHeading id="caso-titulo" eyebrow="Un caso real" title={caso.cliente} text={caso.rubro} />
-          <Reveal className="grid gap-6 rounded-[20px] border border-line bg-surface p-[clamp(24px,3vw,36px)] md:grid-cols-3">
-            {(
-              [
-                ['El desafío', caso.desafio],
-                ['Qué hicimos', caso.queHicimos],
-                ['El resultado', caso.resultado],
-              ] as const
-            ).map(([titulo, texto]) => (
-              <div key={titulo} className="flex flex-col gap-2">
-                <h3 className="m-0 text-[13px] font-semibold uppercase tracking-[0.12em] text-teal">{titulo}</h3>
-                <p className="m-0 text-[15px] leading-[1.6] text-list">{texto}</p>
-              </div>
-            ))}
-          </Reveal>
-          <Link href={`/casos/${caso.id}`} className="inline-flex items-center gap-1 self-start text-[15px] font-semibold">
-            Ver el caso completo <ArrowRight className="h-4 w-4" aria-hidden="true" />
-          </Link>
+          <CasoResumen caso={caso} />
         </Section>
       )}
 

@@ -1,5 +1,6 @@
 import { Reveal } from '@/components/motion/reveal';
 import { Section } from '@/components/section';
+import { WhatsAppLink } from '@/components/whatsapp-link';
 import { mailtoHref, siteConfig } from '@/config/site';
 import { ContactForm } from './contact-form';
 
@@ -17,8 +18,16 @@ export function Contacto() {
         >
           Contanos qué necesitás
         </h2>
-        <p className="m-0 text-[17px] leading-[1.6]">Te respondemos en el día hábil con un diagnóstico inicial sin cargo.</p>
-        <p className="m-0 mt-2 text-[15px] leading-[1.6] [overflow-wrap:normal] [word-break:normal]">
+        <p className="m-0 text-[17px] leading-[1.6]">
+          Dejanos tu WhatsApp y te escribimos nosotros dentro del día hábil, con un diagnóstico inicial sin cargo.
+        </p>
+        <p className="m-0 mt-2 text-[15px] leading-[1.6]">
+          ¿Preferís escribir vos?{' '}
+          <WhatsAppLink mensaje={siteConfig.mensajes.diagnostico} origen="contacto" className="font-semibold">
+            Abrí el chat de WhatsApp
+          </WhatsAppLink>
+        </p>
+        <p className="m-0 text-[15px] leading-[1.6] [overflow-wrap:normal] [word-break:normal]">
           ¿Preferís mail?{' '}
           {/* En mobile el mail solo puede cortar después de la @ */}
           <a href={mailtoHref}>

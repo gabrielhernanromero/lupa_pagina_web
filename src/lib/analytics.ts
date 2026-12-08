@@ -6,8 +6,12 @@ export type OrigenWhatsApp =
   | 'footer'
   | 'flotante'
   | 'formulario'
+  /** Link "Abrí el chat de WhatsApp" al lado del formulario. */
+  | 'contacto'
   | '404'
   | 'blog'
+  /** Recuadro a mitad de los artículos. */
+  | 'blog_medio'
   | 'servicio'
   | 'rubro';
 

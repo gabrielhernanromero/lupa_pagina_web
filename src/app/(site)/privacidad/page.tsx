@@ -22,7 +22,7 @@ export default function PrivacidadPage() {
           <h1 className="m-0 font-display text-[clamp(32px,4.4vw,48px)] font-bold leading-[1.08] tracking-[-0.01em] text-title">
             Política de privacidad
           </h1>
-          <p className="m-0 text-sm text-muted">Última actualización: noviembre de 2026</p>
+          <p className="m-0 text-sm text-muted">Última actualización: diciembre de 2026</p>
         </header>
 
         <Bloque titulo="Quiénes somos">
@@ -35,9 +35,8 @@ export default function PrivacidadPage() {
 
         <Bloque titulo="Qué datos recibimos">
           <p>
-            Cuando completás el formulario de contacto, guardamos los datos que escribiste (nombre, empresa, rubro,
-            WhatsApp, qué necesitás, tu mensaje y desde qué página nos escribiste) para poder responderte y hacer el
-            seguimiento de tu consulta. Además, el formulario abre WhatsApp con un mensaje armado con esos mismos datos.
+            Cuando completás el formulario de contacto, guardamos los datos que escribiste (nombre, WhatsApp, qué
+            necesitás y desde qué página nos escribiste) para poder escribirte y hacer el seguimiento de tu consulta.
           </p>
           <p>
             No guardamos tu dirección IP: solo una huella cifrada que no permite identificarte y que usamos para frenar

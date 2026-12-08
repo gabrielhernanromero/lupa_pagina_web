@@ -1,5 +1,6 @@
 import { Ban, CalendarClock, ClipboardList, type LucideIcon } from 'lucide-react';
 
+import { MasEnCelular } from '@/components/ui/mas-en-celular';
 import { alcanceGestion } from '@/data/planes';
 import { cn } from '@/lib/utils';
 
@@ -31,17 +32,19 @@ export function AlcanceGestion({ className }: { className?: string }) {
             </span>
             <h3 className="m-0 font-display text-[17px] font-semibold leading-[1.3] text-title">{titulo}</h3>
           </div>
-          <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[14px] leading-[1.5] text-list">
-            {items.map((it) => (
-              <li key={it} className="flex gap-2.5">
-                <span className={cn('shrink-0', excluye ? 'text-muted' : 'text-teal')} aria-hidden="true">
-                  {excluye ? '–' : '✓'}
-                </span>
-                <span>{it}</span>
-              </li>
-            ))}
-          </ul>
-          {nota && <p className="m-0 mt-auto text-[13px] leading-[1.55] text-muted">{nota}</p>}
+          <MasEnCelular etiqueta="Ver detalle" className="flex flex-1 flex-col gap-4">
+            <ul className="m-0 flex list-none flex-col gap-2 p-0 text-[14px] leading-[1.5] text-list">
+              {items.map((it) => (
+                <li key={it} className="flex gap-2.5">
+                  <span className={cn('shrink-0', excluye ? 'text-muted' : 'text-teal')} aria-hidden="true">
+                    {excluye ? '–' : '✓'}
+                  </span>
+                  <span>{it}</span>
+                </li>
+              ))}
+            </ul>
+            {nota && <p className="m-0 mt-auto text-[13px] leading-[1.55] text-muted">{nota}</p>}
+          </MasEnCelular>
         </div>
       ))}
     </div>

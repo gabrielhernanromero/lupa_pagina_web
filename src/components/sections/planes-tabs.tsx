@@ -1,9 +1,12 @@
 'use client';
 
+import { useId, useState } from 'react';
+
 import { CheckItem } from '@/components/section';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { buttonVariants } from '@/components/ui/button';
+import { BotonDesplegar } from '@/components/ui/mas-en-celular';
 import type { TipoEjemplo } from '@/data/ejemplos-contenido';
 import type { FrecuenciaCanal } from '@/data/planes';
 import { trackEvent } from '@/lib/analytics';
@@ -79,7 +82,14 @@ export function PlanesTabs({ tabs }: { tabs: TabView[] }) {
   );
 }
 
+/** En el celular cada plan muestra estos primeros ítems; el resto se despliega. */
+const ITEMS_VISIBLES = 3;
+
 export function PlanCard({ plan: p }: { plan: PlanView }) {
+  const [abierto, setAbierto] = useState(false);
+  const idDetalle = useId();
+  const plegable = p.incluye.length > ITEMS_VISIBLES || Boolean(p.nota) || p.ejemplos.length > 0;
+  const oculto = !abierto && 'max-md:hidden';
   return (
     <div
       className={cn(
@@ -139,20 +149,30 @@ export function PlanCard({ plan: p }: { plan: PlanView }) {
           </div>
         )}
 
-        <ul className="m-0 flex flex-grow list-none flex-col gap-[9px] p-0 text-sm leading-[1.45] text-list">
-          {p.incluye.map((it) => (
-            <CheckItem key={it} className="gap-[9px]">
+        <ul id={idDetalle} className="m-0 flex flex-grow list-none flex-col gap-[9px] p-0 text-sm leading-[1.45] text-list">
+          {p.incluye.map((it, i) => (
+            <CheckItem key={it} className={cn('gap-[9px]', i >= ITEMS_VISIBLES && oculto)}>
               {it}
             </CheckItem>
           ))}
         </ul>
-        {p.nota && <p className="m-0 text-[12.5px] leading-[1.5] text-muted">{p.nota}</p>}
+        {p.nota && <p className={cn('m-0 text-[12.5px] leading-[1.5] text-muted', oculto)}>{p.nota}</p>}
         {p.ejemplos.length > 0 && (
-          <EjemplosPlan
-            plan={p.nombre}
-            propios={p.ejemplos}
-            heredados={p.ejemplosHeredados}
-            heredadosDe={p.ejemplosHeredadosDe}
+          <div className={cn(oculto)}>
+            <EjemplosPlan
+              plan={p.nombre}
+              propios={p.ejemplos}
+              heredados={p.ejemplosHeredados}
+              heredadosDe={p.ejemplosHeredadosDe}
+            />
+          </div>
+        )}
+        {plegable && (
+          <BotonDesplegar
+            abierto={abierto}
+            onClick={() => setAbierto((a) => !a)}
+            etiqueta="Ver todo lo que incluye"
+            controla={idDetalle}
           />
         )}
         <WhatsAppLink
