@@ -2,11 +2,11 @@
   "mcpServers": {
     "playwright": {
       "command": "npx",
-      "args": ["-y", "@playwright/mcp@latest"]
+      "args": ["-y", "@playwright/mcp@0.0.86"]
     },
     "chrome-devtools": {
       "command": "npx",
-      "args": ["-y", "chrome-devtools-mcp@latest"]
+      "args": ["-y", "chrome-devtools-mcp@1.15.0"]
     },
     "componentes-21st": {
       "type": "http",
@@ -17,7 +17,7 @@
     },
     "imagenes-gemini": {
       "command": "npx",
-      "args": ["-y", "mcp-image"],
+      "args": ["-y", "mcp-image@0.18.0"],
       "env": {
         "GEMINI_API_KEY": "${GEMINI_API_KEY}",
         "IMAGE_OUTPUT_DIR": "/Users/gabrielromero/Desktop/lupa_pagina_web/assets/ia"
@@ -25,7 +25,7 @@
     },
     "video-gemini": {
       "command": "npx",
-      "args": ["-y", "@ugarchance/mcp-gemini-video-understanding"],
+      "args": ["-y", "@ugarchance/mcp-gemini-video-understanding@0.3.0"],
       "env": {
         "GEMINI_API_KEY": "${GEMINI_API_KEY}"
       }
