@@ -1,0 +1,29 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="720x810@2.5">
+<link rel="stylesheet" href="../base.css">
+<style>
+  .boton { margin: 28px auto 6px; width: 440px; }
+  .boton .bc-btn { font-size: 21px; padding: 18px; border-radius: 16px; gap: 10px; box-shadow: 0 0 0 10px rgba(226,84,27,.16), 0 18px 40px rgba(226,84,27,.3); }
+  .boton .wa-ico { width: 22px; height: 22px; }
+  .filas { margin-top: 30px; display: flex; flex-direction: column; gap: 16px; }
+  .fila { display: grid; grid-template-columns: 1fr 44px 1fr; align-items: center; }
+  .duda { background: #fff; color: #1f2937; border-radius: 18px 18px 18px 4px; padding: 15px 18px; font: 700 21px/1.25 Inter; box-shadow: 0 10px 26px rgba(0,0,0,.35); }
+  .flecha { color: var(--teal); text-align: center; font: 800 26px Inter; }
+  .resp { background: var(--teal-soft); border: 1.5px solid var(--teal-line); color: #d5fbf4; border-radius: 16px; padding: 14px 16px; font: 700 20px/1.25 Inter; display: flex; gap: 10px; align-items: center; }
+  .nota { margin-top: 26px; text-align: center; font: 600 19px Inter; color: var(--body); }
+  .nota b { color: var(--teal); }
+</style></head><body>
+<div class="lienzo">
+  <div class="kicker">Antes de escribirte</div>
+  <div class="titulo">Las 4 dudas antes de <em>tocar el botón</em></div>
+  <div class="boton"><div class="bc-btn"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg> Pedir presupuesto por WhatsApp</div></div>
+  <div class="filas">
+    <div class="fila"><div class="duda">¿Me van a contestar hoy?</div><div class="flecha">→</div><div class="resp"><span class="ico ok">✓</span>Respondemos en el día</div></div>
+    <div class="fila"><div class="duda">¿El presupuesto se cobra?</div><div class="flecha">→</div><div class="resp"><span class="ico ok">✓</span>Presupuesto sin cargo</div></div>
+    <div class="fila"><div class="duda">¿Llegan hasta mi zona?</div><div class="flecha">→</div><div class="resp"><span class="ico ok">✓</span>Morón, Haedo y Castelar</div></div>
+    <div class="fila"><div class="duda">¿Me comprometo a algo?</div><div class="flecha">→</div><div class="resp"><span class="ico ok">✓</span>Sin compromiso de contratar</div></div>
+  </div>
+  <div class="nota">Escribí solo lo que <b>puedas cumplir</b>.</div>
+</div>
+<div class="marca">lupa<b>serviciosdigitales</b>.com</div>
+</body></html>

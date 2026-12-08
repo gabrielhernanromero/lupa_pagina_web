@@ -1,0 +1,20 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="720xauto@2.5">
+<link rel="stylesheet" href="../base.css"><script src="../plantillas.js"></script>
+<style>.top{display:flex;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px 20px}
+      .reloj{flex:none;width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--teal) 0 300deg,rgba(45,212,191,.15) 300deg);position:relative}
+      .reloj::before{content:'';position:absolute;inset:9px;border-radius:50%;background:var(--card)}
+      .reloj b{position:relative;font:800 34px/1 Sora;color:var(--title)}.reloj b small{font-size:18px;color:var(--teal);margin-left:2px}
+      .top p{font:600 20px/1.4 Inter;color:var(--title)}.top p span{display:block;font-weight:500;font-size:17px;color:var(--body);margin-top:6px}
+      .pq{display:flex;flex-direction:column;gap:12px}
+      .pq .f{display:flex;flex-direction:column;gap:8px}
+      .pq .yo{align-self:flex-end;background:#2a3038;color:#f1f5f9;border-radius:18px 18px 4px 18px;padding:12px 16px;font:600 19px/1.35 Inter}
+      .pq .el{align-self:flex-start;display:inline-flex;align-items:center;gap:10px;border-radius:18px 18px 18px 4px;padding:11px 16px;font:600 18px/1.35 Inter}
+      .pq .el .ico{width:24px;height:24px;font-size:13px}
+      .pq .el.ok{background:var(--teal-soft);border:1.5px solid var(--teal-line);color:#c9fbf2}
+      .pq .el.no{background:var(--red-soft);border:1.5px solid var(--red-line);color:#fecaca}
+      .ahi{display:flex;align-items:center;gap:12px;background:linear-gradient(180deg,rgba(45,212,191,.1),var(--card));border:1.5px solid var(--teal-line);border-radius:18px;padding:14px 18px;font:700 19px/1.35 Inter;color:var(--title)}
+      .ahi em{font-style:normal;color:var(--teal)}</style>
+</head><body>
+<script type="application/json" id="imagen">{"kicker":"La prueba más simple","titulo":"La prueba de *los 5 segundos*","partes":[{"tipo":"html","html":"<div class=\"top\"><div class=\"reloj\"><b>5<small>s<\/small><\/b><\/div><p>Mostrale tu portada en el celular a alguien que no la conozca.<span>Después, sacásela y hacele tres preguntas.<\/span><\/p><\/div>"},{"tipo":"html","html":"<div class=\"pq\">\n          <div class=\"f\"><div class=\"yo\">¿Qué hace esta empresa?<\/div><div class=\"el ok\"><span class=\"ico\">✓<\/span>«Recarga matafuegos»<\/div><\/div>\n          <div class=\"f\"><div class=\"yo\">¿En qué zona trabaja?<\/div><div class=\"el ok\"><span class=\"ico\">✓<\/span>«En Zona Oeste»<\/div><\/div>\n          <div class=\"f\"><div class=\"yo\">¿Cómo le escribirías?<\/div><div class=\"el no\"><span class=\"ico\">✕<\/span>«Mmm… no me acuerdo»<\/div><\/div><\/div>"},{"tipo":"html","html":"<div class=\"ahi\"><span class=\"ico ok\" style=\"width:30px;height:30px\">→<\/span><span>Si duda en una, <em>eso es lo que hay que cambiar.<\/em><\/span><\/div>"},{"tipo":"nota","t":"Repetila con dos o tres personas. *No hace falta más.*"}]}</script>
+</body></html>

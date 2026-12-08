@@ -1,0 +1,66 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="720x1130@2.5">
+<link rel="stylesheet" href="../base.css">
+<style>
+  .zona { position: relative; margin-top: 24px; flex: 1; }
+  .cel { position: absolute; left: 0; top: 0; width: 370px; padding: 9px; }
+  .cel .pantalla { display: flex; flex-direction: column; background: #efe7de; }
+  .chat { gap: 9px; padding: 12px 11px 16px; }
+  .msg { font-size: 13.5px; max-width: 86%; }
+  .auto { display: block; font: 600 10px Inter; color: #667781; margin-bottom: 3px; }
+  .msg.hl { outline: 2.5px solid var(--teal); outline-offset: 3px; }
+  .foto { width: 190px; height: 120px; border-radius: 7px; overflow: hidden; margin-bottom: 6px; }
+  .foto img { width: 100%; height: 100%; object-fit: cover; }
+  .pdf { display: flex; align-items: center; gap: 9px; background: #f5f6f6; border-radius: 7px; padding: 9px; margin-bottom: 6px; font: 600 12px Inter; }
+  .pdf i { width: 28px; height: 34px; border-radius: 4px; background: #e5484d; color: #fff; font: 800 8px/34px Inter; text-align: center; font-style: normal; }
+  .pdf small { display: block; font: 500 10px Inter; color: #667781; }
+  .link { color: #027eb5; font-weight: 600; text-decoration: underline; }
+  .etiquetas { position: absolute; left: 400px; top: 0; width: 240px; height: 100%; }
+  .lab { position: absolute; left: 0; width: 240px; display: flex; gap: 12px; align-items: center; }
+  .lab b { font: 700 18.5px/1.25 Inter; color: var(--title); }
+  .lab::before { content: ''; position: absolute; left: -24px; top: 50%; width: 20px; border-top: 2px dashed var(--teal-line); }
+</style></head><body>
+<div class="lienzo">
+  <div class="kicker">La primera conversación</div>
+  <div class="titulo">De la consulta <em>a la reseña</em></div>
+  <div class="zona">
+    <div class="cel"><div class="pantalla">
+      <div class="isla"></div><div class="estado" style="background:#075e54;color:#fff"><span>10:02</span><span>●●●</span></div>
+      <div class="chat-head"><div class="av"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 2 L10 9 H2 Z" fill="#fff"/></svg></div><div><b>Brasa Cero</b><small>Cuenta de empresa</small></div></div>
+      <div class="chat">
+        <div class="dia">Martes</div>
+        <div class="msg out">Hola, vengo de la web. Quiero presupuesto para recargar matafuegos.<span class="h">10:02</span></div>
+        <div class="msg in hl" data-n="1"><span class="auto">Mensaje automático</span>¡Hola! Gracias por escribir a Brasa Cero. Te respondemos en el día, de lunes a viernes de 8 a 18.<span class="h">10:02</span></div>
+        <div class="msg in hl" data-n="2">Hola, Laura, soy Martín, de Brasa Cero.<span class="h">10:09</span></div>
+        <div class="msg in hl" data-n="3">¿Cuántos matafuegos son y en qué barrio? Si podés, mandame una foto de la tarjeta.<span class="h">10:09</span></div>
+        <div class="msg out"><div class="foto"><img src="../fotos/matafuegos-columna.jpg"></div>Son 6, en Haedo.<span class="h">10:15</span></div>
+        <div class="msg in hl" data-n="4"><div class="pdf"><i>PDF</i><span>Presupuesto Brasa Cero.pdf<small>1 página</small></span></div>Ahí va el presupuesto. Los retiramos el jueves y te los devolvemos el sábado. ¿Te sirve?<span class="h">10:40</span></div>
+        <div class="msg out">Perfecto, dale.<span class="h">10:52</span></div>
+        <div class="dia">Sábado</div>
+        <div class="msg in hl" data-n="5">¡Gracias, Laura! Si quedaste conforme, ¿nos dejás una opinión en Google? <span class="link">Dejar una opinión</span><span class="h">16:20</span></div>
+      </div>
+    </div></div>
+    <div class="etiquetas">
+      <div class="lab" data-l="1"><span class="num">1</span><b>Bienvenida automática: avisa cuándo respondés</b></div>
+      <div class="lab" data-l="2"><span class="num">2</span><b>Respuesta en minutos, con tu nombre</b></div>
+      <div class="lab" data-l="3"><span class="num">3</span><b>Pocas preguntas y una foto</b></div>
+      <div class="lab" data-l="4"><span class="num">4</span><b>Presupuesto por escrito y con fecha</b></div>
+      <div class="lab" data-l="5"><span class="num">5</span><b>Al terminar, el pedido de reseña</b></div>
+    </div>
+  </div>
+</div>
+<div class="marca">lupa<b>serviciosdigitales</b>.com</div>
+<script>
+document.fonts.ready.then(() => {
+  const zona = document.querySelector('.zona').getBoundingClientRect();
+  let minimo = 0;
+  for (const lab of document.querySelectorAll('.lab')) {
+    const m = document.querySelector(`[data-n="${lab.dataset.l}"]`).getBoundingClientRect();
+    const alto = lab.getBoundingClientRect().height;
+    let top = Math.max(m.top - zona.top + m.height / 2 - alto / 2, minimo);
+    lab.style.top = top + 'px';
+    minimo = top + alto + 12;
+  }
+});
+</script>
+</body></html>

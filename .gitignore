@@ -40,3 +40,9 @@ next-env.d.ts
 
 # imágenes de prueba generadas con IA (mcp-image)
 /assets/ia/
+
+# configuración personal de Claude Code (no se versiona)
+.claude/settings.local.json
+
+# salida por defecto del generador de imágenes del blog
+/scripts/blog-imagenes/*/salida/

@@ -1,0 +1,35 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="720x405@2.5">
+<link rel="stylesheet" href="../base.css">
+<style>
+  .nav { position: absolute; left: 22px; right: 22px; top: 18px; bottom: 18px; }
+  .web { height: calc(100% - 28px); display: flex; flex-direction: column; }
+  .menu { display: flex; gap: 16px; font: 600 10.5px Manrope; color: var(--bc-muted); }
+  .cuerpo { flex: 1; display: grid; grid-template-columns: 1.1fr 1fr; gap: 24px; padding: 18px 26px; background: var(--bc-cream); align-items: center; }
+  h1 { font: 800 26px/1.08 Manrope; letter-spacing: -.02em; margin-top: 8px; }
+  h1 span { color: var(--bc); }
+  .chips { display: flex; gap: 5px; margin-top: 8px; }
+  .chips span { font: 700 9.5px Manrope; padding: 3px 8px; border-radius: 99px; background: #fff; border: 1px solid #f1d9c9; color: #9a3412; }
+  .botones { display: flex; gap: 8px; margin-top: 12px; }
+  .pasos { display: flex; gap: 12px; margin-top: 12px; font: 700 9.5px Manrope; color: var(--bc-ink); white-space: nowrap; }
+  .pasos b { display: inline-grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; background: #fde7dc; color: var(--bc); margin-right: 3px; font-size: 8.5px; }
+  .foto { position: relative; height: 100%; max-height: 270px; }
+  .foto .bc-foto { height: 100%; }
+  .tag { position: absolute; left: 10px; bottom: 10px; background: #fff; border-radius: 8px; padding: 6px 9px; font: 700 9px Manrope; color: var(--bc-ink); box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+  .tag small { display: block; font-weight: 600; color: var(--bc-muted); }
+</style></head><body>
+<div class="nav"><div class="barra"><i></i><i></i><i></i><span class="url">brasacero.com.ar/recarga-de-matafuegos</span></div>
+<div class="web bc">
+  <div class="bc-header" style="padding:10px 26px"><div class="bc-logo"><i></i>Brasa Cero</div><div class="menu"><span>Servicios</span><span>Trabajos</span><span>Zonas</span><span style="color:var(--bc)">Pedir presupuesto</span></div></div>
+  <div class="cuerpo">
+    <div>
+      <div class="bc-chip">Respondemos en el día · Zona Oeste</div>
+      <h1>Recarga de matafuegos en <span>Zona Oeste</span></h1>
+      <div class="chips"><span>Comercios</span><span>Consorcios</span><span>Industrias</span></div>
+      <div class="botones"><div class="bc-btn" style="flex:1.6"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir presupuesto por WhatsApp</div><div class="bc-btn sec" style="flex:.5">Llamar</div></div>
+      <div class="pasos"><span><b>1</b>Retiramos</span><span><b>2</b>Recargamos</span><span><b>3</b>Te los devolvemos en 48 h</span></div>
+    </div>
+    <div class="foto"><div class="bc-foto"><img src="../fotos/matafuegos-columna.jpg"></div><div class="tag">✓ Trabajo real<small>Consorcio en Haedo</small></div></div>
+  </div>
+</div></div>
+</body></html>

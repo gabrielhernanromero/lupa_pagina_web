@@ -1,0 +1,61 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="1200x675@1.3333">
+<link rel="stylesheet" href="../base.css">
+<style>
+  .txt { position: absolute; left: 80px; top: 150px; width: 560px; }
+  .txt .kicker { font-size: 17px; }
+  .txt h1 { font: 800 62px/1.04 Sora; letter-spacing: -0.03em; margin-top: 18px; }
+  .txt h1 em { font-style: normal; color: var(--teal); }
+  .txt p { font: 500 23px/1.45 Inter; color: var(--body); margin-top: 22px; width: 470px; }
+  .fan { position: absolute; left: 628px; top: 0; width: 560px; height: 675px; }
+  .fan .cel { position: absolute; width: 236px; }
+  .fan .cel .pantalla { height: 432px; }
+  .p1 { left: 8px; top: 160px; transform: rotate(-9deg); opacity: .92; }
+  .p3 { left: 282px; top: 160px; transform: rotate(9deg); opacity: .92; }
+  .p2 { left: 146px; top: 122px; z-index: 3; }
+  .p2 .cel, .fan .p2 { box-shadow: 0 40px 90px rgba(0,0,0,.7); }
+  .rot { position: absolute; top: -34px; left: 50%; transform: translateX(-50%); white-space: nowrap; font: 700 13px Inter; color: #cfe9e4; background: rgba(17,26,34,.95); border: 1px solid var(--line); padding: 6px 12px; border-radius: 99px; }
+  .busq { position: absolute; left: 132px; top: 58px; z-index: 6; display: flex; align-items: center; gap: 10px; background: #fff; color: #1f2937; border-radius: 99px; padding: 11px 18px; font: 600 15px Inter; box-shadow: 0 16px 40px rgba(0,0,0,.45); }
+  .busq svg { width: 18px; height: 18px; color: #6b7280; }
+  .mini-foto { height: 120px; margin-top: 10px; }
+</style></head><body>
+<div class="txt">
+  <div class="kicker">Una web que haga que te escriban</div>
+  <h1>Una página por cada servicio.<br><em>Una puerta para cada búsqueda.</em></h1>
+  <p>Qué servicios merecen su propia página y qué poner en cada una.</p>
+</div>
+<div class="fan">
+  <div class="busq"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7.5"/><path d="m20.5 20.5-4.2-4.2"/></svg>recarga de matafuegos en morón</div>
+
+  <div class="cel p1"><div class="pantalla bc">
+    <div class="isla"></div><div class="estado"><span>10:42</span><span>●●●</span></div>
+    <div class="bc-header"><div class="bc-logo"><i></i>Brasa Cero</div><div class="bc-wa-mini"></div></div>
+    <div class="bc-hero"><div class="bc-chip">Para comercios nuevos</div>
+      <div class="bc-h1" style="font-size:18px">Venta e instalación de <span>matafuegos</span></div>
+      <div class="bc-linea" style="width:90%"></div><div class="bc-linea" style="width:70%"></div>
+      <div class="bc-btn" style="margin-top:10px">Pedir presupuesto</div>
+      <div class="bc-foto mini-foto"><img src="../fotos/matafuegos-pasillo.jpg"></div>
+    </div></div></div>
+
+  <div class="cel p3"><div class="pantalla bc">
+    <div class="isla"></div><div class="estado"><span>10:42</span><span>●●●</span></div>
+    <div class="bc-header"><div class="bc-logo"><i></i>Brasa Cero</div><div class="bc-wa-mini"></div></div>
+    <div class="bc-hero"><div class="bc-chip">Habilitaciones</div>
+      <div class="bc-h1" style="font-size:18px">Señalización y <span>planos de evacuación</span></div>
+      <div class="bc-linea" style="width:90%"></div><div class="bc-linea" style="width:70%"></div>
+      <div class="bc-btn" style="margin-top:10px">Pedir presupuesto</div>
+      <div class="bc-foto mini-foto"><img src="../fotos/matafuegos-rincon.jpg"></div>
+    </div></div></div>
+
+  <div class="cel p2"><div class="pantalla bc">
+    <div class="isla"></div><div class="estado"><span>10:42</span><span>●●●</span></div>
+    <div class="bc-header"><div class="bc-logo"><i></i>Brasa Cero</div><div class="bc-wa-mini"></div></div>
+    <div class="bc-hero"><div class="bc-chip">Respondemos en el día · Zona Oeste</div>
+      <div class="bc-h1" style="font-size:19px">Recarga de matafuegos en <span>Zona Oeste</span></div>
+      <div class="bc-p">Retiramos y devolvemos en 48 h, con tarjeta de control. Para comercios y consorcios.</div>
+      <div class="bc-btn" style="margin-top:10px"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir presupuesto por WhatsApp</div>
+      <div class="bc-foto mini-foto" style="height:150px"><img src="../fotos/matafuegos-columna.jpg"></div>
+    </div></div></div>
+</div>
+<div class="marca" style="font-size:18px;right:44px;bottom:30px">lupa<b>serviciosdigitales</b>.com</div>
+</body></html>

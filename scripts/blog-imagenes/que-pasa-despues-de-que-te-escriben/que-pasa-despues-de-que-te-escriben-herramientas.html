@@ -1,0 +1,42 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="720x900@2.5">
+<link rel="stylesheet" href="../base.css">
+<style>
+  .grilla { margin-top: 24px; display: grid; grid-template-columns: 1fr 1fr; gap: 16px; flex: 1; max-height: 700px; }
+  .her { padding: 18px; display: flex; flex-direction: column; }
+  .her h3 { font: 700 21px/1.2 Inter; }
+  .her p { font: 500 15.5px/1.4 Inter; color: var(--body); margin-top: 6px; }
+  .demo { margin-top: auto; background: #efe7de; border-radius: 14px; padding: 14px 12px; display: flex; flex-direction: column; gap: 8px; min-height: 170px; justify-content: center; }
+  .demo .msg { max-width: 100%; font-size: 13px; }
+  .luna { display: inline-flex; align-items: center; gap: 6px; font: 700 11px Inter; color: #54656f; background: #fff; border-radius: 99px; padding: 4px 10px; align-self: flex-start; }
+  .sug { background: #fff; border-radius: 10px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.1); }
+  .sug div { padding: 8px 10px; font: 600 12px/1.35 Inter; color: #111b21; border-bottom: 1px solid #eef0f1; }
+  .sug div b { color: #008069; }
+  .sug div span { display: block; font-weight: 500; color: #667781; font-size: 11px; }
+  .caja { background: #fff; border-radius: 99px; padding: 8px 12px; font: 600 13px Inter; color: #111b21; }
+  .lista { background: #fff; border-radius: 10px; overflow: hidden; }
+  .lista .fila { display: flex; align-items: center; gap: 9px; padding: 9px 10px; border-bottom: 1px solid #eef0f1; }
+  .lista .av { width: 28px; height: 28px; border-radius: 50%; background: #dfe5e7; flex: none; }
+  .lista .n { flex: 1; font: 700 12px Inter; color: #111b21; }
+  .chip { font: 700 10.5px Inter; padding: 3px 8px; border-radius: 99px; }
+</style></head><body>
+<div class="lienzo">
+  <div class="kicker">Gratis, en la aplicación WhatsApp Business</div>
+  <div class="titulo">Cuatro funciones que te <em>ayudan a cumplir</em></div>
+  <div class="grilla">
+    <div class="tarjeta her"><h3>Mensaje de bienvenida</h3><p>Sale solo cuando alguien te escribe por primera vez.</p>
+      <div class="demo"><div class="msg in">¡Hola! Gracias por escribir a Brasa Cero. Te respondemos en el día.<span class="h">10:02</span></div></div></div>
+    <div class="tarjeta her"><h3>Mensaje de ausencia</h3><p>Responde fuera de tu horario y avisa cuándo contestás.</p>
+      <div class="demo"><span class="luna">☾ Fuera de horario</span><div class="msg in">Ahora estamos fuera de horario. Mañana a primera hora te respondemos.<span class="h">21:30</span></div></div></div>
+    <div class="tarjeta her"><h3>Respuestas rápidas</h3><p>Textos guardados: escribís «/» y elegís uno.</p>
+      <div class="demo"><div class="sug"><div><b>/presupuesto</b><span>Para pasarte el presupuesto necesito…</span></div><div style="border:0"><b>/zonas</b><span>Trabajamos en Morón, Haedo y Castelar…</span></div></div><div class="caja">/pres</div></div></div>
+    <div class="tarjeta her"><h3>Etiquetas</h3><p>Para ordenar los chats y que no se pierda ninguno.</p>
+      <div class="demo"><div class="lista">
+        <div class="fila"><span class="av"></span><span class="n">Laura</span><span class="chip" style="background:#dbeafe;color:#1e40af">Nuevo</span></div>
+        <div class="fila"><span class="av"></span><span class="n">Consorcio Rivadavia</span><span class="chip" style="background:#fef3c7;color:#92400e">Presupuesto enviado</span></div>
+        <div class="fila" style="border:0"><span class="av"></span><span class="n">Ferretería Sur</span><span class="chip" style="background:#dcfce7;color:#166534">Cerrado</span></div>
+      </div></div></div>
+  </div>
+</div>
+<div class="marca">lupa<b>serviciosdigitales</b>.com</div>
+</body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="lienzo" content="720x540@2.5">
+<link rel="stylesheet" href="../base.css">
+<style>
+  .lienzo { padding: 30px 32px; }
+  .escena { position: relative; flex: 1; margin-top: 8px; }
+  .cel { position: absolute; width: 250px; padding: 8px; border-radius: 36px; }
+  .cel .pantalla { height: 400px; border-radius: 29px; }
+  .c1 { left: 20px; top: 14px; }
+  .c2 { right: 20px; top: 14px; }
+  .anillo { outline: 3px solid var(--teal); outline-offset: 4px; box-shadow: 0 0 0 10px rgba(45,212,191,.18); }
+  .flecha { position: absolute; left: 286px; top: 200px; width: 86px; height: 40px; }
+  .chat { height: 100%; justify-content: flex-end; padding-bottom: 8px; }
+  .composer { display: flex; align-items: flex-end; gap: 6px; padding: 6px 7px; background: #efe7de; }
+  .composer .caja { flex: 1; background: #fff; border-radius: 16px; padding: 8px 11px; font: 500 12.5px/1.4 Inter; color: #111b21; }
+  .composer .env { width: 34px; height: 34px; border-radius: 50%; background: #00a884; display: grid; place-items: center; flex: none; }
+  .composer .env svg { width: 16px; height: 16px; color: #fff; }
+  .nota { position: absolute; left: 0; right: 0; bottom: 0; text-align: center; font: 700 17px Inter; color: #cfe9e4; }
+</style></head><body>
+<div class="lienzo">
+  <div class="kicker">Cada página, su mensaje</div>
+  <div class="escena">
+    <div class="cel c1"><div class="pantalla bc">
+      <div class="isla"></div><div class="estado"><span>10:42</span><span>●●●</span></div>
+      <div class="bc-header"><div class="bc-logo"><i></i>Brasa Cero</div><div class="bc-wa-mini"></div></div>
+      <div class="bc-hero" style="padding:12px">
+        <div class="bc-chip">Respondemos en el día</div>
+        <div class="bc-h1" style="font-size:19px">Recarga de matafuegos en <span>Zona Oeste</span></div>
+        <div class="bc-p">Retiramos y devolvemos en 48 h, con tarjeta de control.</div>
+        <div class="bc-btn anillo" style="margin-top:12px;font-size:10.5px"><svg class="wa-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Pedir presupuesto por WhatsApp</div>
+        <div class="bc-foto" style="height:150px;margin-top:12px"><img src="../fotos/matafuegos-columna.jpg"></div>
+      </div>
+    </div></div>
+    <svg class="flecha" viewBox="0 0 86 40"><path d="M4 20 H70" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round"/><path d="M62 8 L80 20 L62 32" fill="none" stroke="#2dd4bf" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <div class="cel c2"><div class="pantalla" style="display:flex;flex-direction:column;background:#efe7de">
+      <div class="isla"></div><div class="estado" style="background:#075e54;color:#fff"><span>10:42</span><span>●●●</span></div>
+      <div class="chat-head"><div class="av"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M6 2 L10 9 H2 Z" fill="#fff"/></svg></div><div><b>Brasa Cero</b><small>Cuenta de empresa</small></div></div>
+      <div class="chat" style="flex:1"><div class="dia">Hoy</div></div>
+      <div class="composer"><div class="caja anillo" style="outline-offset:2px">Hola, vengo de la web. Quiero presupuesto para recargar matafuegos.</div><div class="env"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5 21 12 3 3.5v6.6l12 1.9-12 1.9z"/></svg></div></div>
+    </div></div>
+  </div>
+</div>
+</body></html>
