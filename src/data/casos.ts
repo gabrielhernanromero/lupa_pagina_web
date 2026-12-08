@@ -35,6 +35,8 @@ export interface Caso {
   /** "Qué hicimos", en detalle. */
   hicimos: { titulo: string; texto: string }[];
   hitos: HitoCaso[];
+  /** Antes de empezar y hoy, punto por punto. Solo datos comprobables (en su web o en este caso). */
+  antesYHoy: { aspecto: string; antes: string; hoy: string }[];
   capturas: CapturaCaso[];
   /** Página por rubro relacionada. */
   rubroId?: string;
@@ -101,6 +103,13 @@ export const casos: Caso[] = [
       { cuando: 'Mayo de 2026', texto: 'Editor de artículos por bloques con 10 plantillas y medición de cada botón y de la lectura del blog.' },
       { cuando: 'Todos los meses', texto: 'Artículos con enfoque SEO y gestión de Google, Instagram, Facebook y LinkedIn.' },
       { cuando: 'A los 4 meses', texto: 'Una empresa los encuentra y los contacta para cotizar en una licitación, sin publicidad paga.' },
+    ],
+    antesYHoy: [
+      { aspecto: 'Si los buscaban en internet', antes: 'No había nada que mostrara su trabajo', hoy: 'Encuentran su web, sus servicios y sus obras' },
+      { aspecto: 'Web', antes: 'No tenían', hoy: 'Propia, rápida, adaptada al celular y con WhatsApp a mano' },
+      { aspecto: 'Páginas de servicio', antes: 'Ninguna', hoy: '6, una por servicio, pensadas para Google' },
+      { aspecto: 'Blog', antes: 'No tenían', hoy: 'Más de 20 artículos publicados (diciembre de 2026)' },
+      { aspecto: 'Medición', antes: 'Ninguna', hoy: 'Clics en WhatsApp, pedidos de presupuesto y lectura de cada artículo' },
     ],
     capturas: [
       {

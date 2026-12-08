@@ -6,6 +6,8 @@ export interface Servicio {
   titulo: string;
   bajada: string;
   items: string[];
+  /** Tres ítems cortos para la tarjeta de la home; la lista completa va en la página del servicio. */
+  resumen: string[];
   nota?: string;
 }
 
@@ -15,6 +17,7 @@ export const servicios: Servicio[] = [
     icono: 'web',
     titulo: 'Sitios web a medida',
     bajada: 'Diseño propio, no plantillas. Rápidos, seguros y hechos para traer consultas.',
+    resumen: ['Diseño propio, rápido y seguro', 'Una página por servicio, pensada para Google', 'Panel para editar y bandeja de consultas'],
     items: [
       'Landing pages y sitios institucionales',
       'Una página por servicio, pensada para Google',
@@ -30,6 +33,7 @@ export const servicios: Servicio[] = [
     icono: 'seo',
     titulo: 'Posicionamiento: SEO + GEO',
     bajada: 'Que te encuentren en Google y en los buscadores con inteligencia artificial.',
+    resumen: ['Tu ficha de Google Maps optimizada', 'Tu web preparada para Google y para las IA', 'Medición con Google Analytics'],
     items: [
       'SEO técnico: velocidad, estructura, metadatos, sitemap y Search Console',
       'Datos estructurados (schema.org) para que Google entienda qué hacés y dónde',
@@ -45,6 +49,7 @@ export const servicios: Servicio[] = [
     icono: 'marketing',
     titulo: 'Marketing y contenido',
     bajada: 'Constancia profesional en tus redes, sin que tengas que pensar qué publicar.',
+    resumen: ['Calendario mensual de contenidos', 'Publicaciones, historias y reels', 'Informe mensual: qué funcionó y qué ajustamos'],
     items: [
       'Estrategia y calendario mensual de contenidos',
       'Diseño de publicaciones e historias',
@@ -61,6 +66,7 @@ export const servicios: Servicio[] = [
     icono: 'sistemas',
     titulo: 'Sistemas, automatizaciones e IA',
     bajada: 'Si tu empresa se maneja con planillas, papeles y WhatsApp, lo ordenamos.',
+    resumen: ['Bots de WhatsApp que responden las 24 h', 'Sistemas de gestión a medida', 'Automatizaciones y tableros con tus números'],
     items: [
       'Relevamiento y análisis de procesos: primero entendemos cómo trabajás, después programamos',
       'Sistemas de gestión a medida (órdenes de trabajo, clientes, turnos, stock)',

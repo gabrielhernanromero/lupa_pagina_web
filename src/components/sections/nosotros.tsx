@@ -1,3 +1,5 @@
+import Image from 'next/image';
+
 import { Reveal } from '@/components/motion/reveal';
 import { Section, SectionHeading } from '@/components/section';
 import { equipo } from '@/data/home';
@@ -19,16 +21,26 @@ export function Nosotros() {
             index={i}
             className="flex items-start gap-5 rounded-[20px] border border-line bg-surface p-[30px]"
           >
-            {/* Avatar con iniciales hasta tener fotos */}
-            <div
-              aria-hidden="true"
-              className={cn(
-                'flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full font-display text-2xl font-bold text-ink',
-                p.gradiente === 'directo' ? 'bg-brand-diag' : 'bg-brand-diag-rev',
-              )}
-            >
-              {p.iniciales}
-            </div>
+            {p.foto ? (
+              <Image
+                src={p.foto}
+                alt=""
+                width={144}
+                height={144}
+                sizes="72px"
+                className="h-[72px] w-[72px] shrink-0 rounded-full object-cover"
+              />
+            ) : (
+              <div
+                aria-hidden="true"
+                className={cn(
+                  'flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full font-display text-2xl font-bold text-ink',
+                  p.gradiente === 'directo' ? 'bg-brand-diag' : 'bg-brand-diag-rev',
+                )}
+              >
+                {p.iniciales}
+              </div>
+            )}
             <div className="flex flex-col gap-2">
               <h3 className="m-0 font-display text-xl font-semibold text-title">{p.nombre}</h3>
               <p className="m-0 text-[13px] font-semibold text-teal">{p.rol}</p>

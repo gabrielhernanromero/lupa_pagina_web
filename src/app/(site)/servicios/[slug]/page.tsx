@@ -7,7 +7,7 @@ import { BlogDestacados } from '@/components/blog/blog-destacados';
 import { ICON_GRADIENT } from '@/components/brand/gradient-defs';
 import { WhatsApp } from '@/components/brand/icons';
 import { Reveal } from '@/components/motion/reveal';
-import { CheckItem, Section, SectionHeading } from '@/components/section';
+import { Section, SectionHeading } from '@/components/section';
 import { AlcanceGestion } from '@/components/sections/alcance-gestion';
 import { FaqAccordion } from '@/components/sections/faq-accordion';
 import { PlanCard } from '@/components/sections/planes-tabs';
@@ -16,6 +16,9 @@ import { iconosServicio } from '@/components/sections/servicios';
 import { buttonVariants } from '@/components/ui/button';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { CasoResumen } from '@/components/casos/caso-resumen';
+import { AntesDespues, textosAntesDespues } from '@/components/escenas/antes-despues';
+import { EscenaServicio } from '@/components/escenas/escenas-servicio';
+import { ListaEnCelular } from '@/components/ui/mas-en-celular';
 import { siteConfig } from '@/config/site';
 import { casos } from '@/data/casos';
 import { getPaginaServicio, paginasServicios } from '@/data/paginas-servicios';
@@ -82,6 +85,7 @@ export default async function ServicioPage({ params }: Props) {
   const articulos = await getPostsParaEnlazar(pagina.etiquetasBlog);
   const caso = pagina.mostrarCaso ? casos[0] : undefined;
   const Icon = iconosServicio[servicio.icono];
+  const antesDespues = textosAntesDespues(servicio.icono);
   const url = `${siteConfig.url}/servicios/${servicio.id}`;
   const orgId = `${siteConfig.url}/#organizacion`;
 
@@ -162,51 +166,72 @@ export default async function ServicioPage({ params }: Props) {
             </ol>
           </nav>
 
-          <div className="flex max-w-[780px] flex-col gap-5">
-            <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal/10">
-              <Icon size={28} color={ICON_GRADIENT} strokeWidth={1.8} aria-hidden="true" />
+          <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <div className="flex flex-col gap-5">
+              <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-teal/10">
+                <Icon size={28} color={ICON_GRADIENT} strokeWidth={1.8} aria-hidden="true" />
+              </div>
+              <h1 className="m-0 text-balance font-display text-[clamp(34px,4.6vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-title">
+                {pagina.h1}
+              </h1>
+              {pagina.intro.map((p) => (
+                <p key={p} className="m-0 text-[clamp(17px,1.8vw,19px)] leading-[1.6]">
+                  {p}
+                </p>
+              ))}
+              <div className="mt-2 flex flex-wrap gap-3">
+                <WhatsAppLink
+                  mensaje={pagina.mensaje}
+                  origen="servicio"
+                  params={{ servicio: servicio.id }}
+                  className={buttonVariants({ variant: 'primary', size: 'lg' })}
+                >
+                  <WhatsApp className="h-5 w-5" aria-hidden="true" />
+                  Pedí tu diagnóstico sin cargo
+                </WhatsAppLink>
+                <a href="#planes" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+                  Ver planes y precios
+                </a>
+              </div>
             </div>
-            <h1 className="m-0 text-balance font-display text-[clamp(34px,5vw,56px)] font-bold leading-[1.08] tracking-[-0.02em] text-title">
-              {pagina.h1}
-            </h1>
-            {pagina.intro.map((p) => (
-              <p key={p} className="m-0 text-[clamp(17px,2vw,19px)] leading-[1.6]">
-                {p}
-              </p>
-            ))}
-            <div className="mt-2 flex flex-wrap gap-3">
-              <WhatsAppLink
-                mensaje={pagina.mensaje}
-                origen="servicio"
-                params={{ servicio: servicio.id }}
-                className={buttonVariants({ variant: 'primary', size: 'lg' })}
-              >
-                <WhatsApp className="h-5 w-5" aria-hidden="true" />
-                Pedí tu diagnóstico sin cargo
-              </WhatsAppLink>
-              <a href="#planes" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
-                Ver planes y precios
-              </a>
-            </div>
+            <EscenaServicio
+              icono={servicio.icono}
+              className="overflow-hidden rounded-[20px] border border-line bg-surface shadow-mock"
+            />
           </div>
         </div>
       </section>
 
+      {/* Antes y después */}
+      <Section alt aria-labelledby="antes-despues-titulo">
+        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]">
+          <SectionHeading
+            id="antes-despues-titulo"
+            eyebrow="Antes y después"
+            title={antesDespues.titulo}
+            text={antesDespues.texto}
+          />
+          <Reveal>
+            <AntesDespues icono={servicio.icono} />
+          </Reveal>
+        </div>
+      </Section>
+
       {/* Qué incluye */}
-      <Section alt containerClassName="gap-10" aria-labelledby="incluye-titulo">
+      <Section containerClassName="gap-10" aria-labelledby="incluye-titulo">
         <SectionHeading id="incluye-titulo" eyebrow="Qué incluye" title={servicio.bajada} />
-        <Reveal>
-          <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-10 gap-y-4 p-0 text-[16px] leading-[1.55] text-list">
-            {servicio.items.map((it) => (
-              <CheckItem key={it}>{it}</CheckItem>
-            ))}
-          </ul>
+        <Reveal className="flex flex-col gap-5">
+          <ListaEnCelular
+            items={servicio.items}
+            etiqueta="Ver todo lo que incluye"
+            className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-x-10 gap-y-4 text-[16px] leading-[1.55] text-list"
+          />
         </Reveal>
         {servicio.nota && <p className="m-0 max-w-[760px] text-sm leading-[1.6] text-muted">{servicio.nota}</p>}
       </Section>
 
       {/* Para quién es */}
-      <Section containerClassName="gap-10" aria-labelledby="para-quien-titulo">
+      <Section alt containerClassName="gap-10" aria-labelledby="para-quien-titulo">
         <SectionHeading id="para-quien-titulo" eyebrow="Para quién es" title="Te sirve si…" />
         <ul className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,280px),1fr))] gap-4 p-0">
           {pagina.paraQuien.map((texto, i) => (

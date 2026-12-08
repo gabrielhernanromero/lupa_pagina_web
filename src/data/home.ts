@@ -4,12 +4,51 @@ export const problemas = [
   { titulo: 'Tus redes están quietas.', texto: 'Publicar cada tanto no alcanza: la constancia es lo que genera confianza.' },
 ];
 
-export const pasos = [
-  { numero: '01', titulo: 'Diagnóstico sin cargo', texto: 'Miramos tu web, tus redes y cómo aparecés en Google. Te decimos qué está bien, qué falta y qué haríamos primero.' },
-  { numero: '02', titulo: 'Propuesta clara', texto: 'Qué incluye, cuánto sale y en cuánto tiempo. Por escrito.' },
-  { numero: '03', titulo: 'Construcción', texto: 'Diseñamos, desarrollamos y armamos el contenido. Te mostramos avances.' },
-  { numero: '04', titulo: 'Lanzamiento', texto: 'Publicamos, conectamos Google y te enseñamos a usar tu panel.' },
-  { numero: '05', titulo: 'Medición y mejora', texto: 'Cada mes, números concretos y próximos pasos.' },
+export type IconoPaso = 'diagnostico' | 'propuesta' | 'construccion' | 'lanzamiento' | 'medicion';
+
+/** Etapa del proceso: agrupa pasos en la línea de tiempo de la home. */
+export const etapas = [
+  { titulo: 'Sin cargo, antes de decidir', pasos: 2, destacada: true },
+  { titulo: 'Lo hacemos', pasos: 2, destacada: false },
+  { titulo: 'Todos los meses', pasos: 1, destacada: false },
+];
+
+export const pasos: { numero: string; icono: IconoPaso; titulo: string; texto: string; recibis: string }[] = [
+  {
+    numero: '01',
+    icono: 'diagnostico',
+    titulo: 'Diagnóstico sin cargo',
+    texto: 'Miramos tu web, tus redes y cómo aparecés en Google.',
+    recibis: 'Recibís qué está bien, qué falta y qué haríamos primero, dentro del día hábil.',
+  },
+  {
+    numero: '02',
+    icono: 'propuesta',
+    titulo: 'Propuesta clara',
+    texto: 'Qué incluye, cuánto sale y en cuánto tiempo.',
+    recibis: 'Recibís la propuesta por escrito, para decidir tranquilo.',
+  },
+  {
+    numero: '03',
+    icono: 'construccion',
+    titulo: 'Construcción',
+    texto: 'Diseñamos, desarrollamos y armamos el contenido.',
+    recibis: 'Recibís avances para revisar antes de publicar.',
+  },
+  {
+    numero: '04',
+    icono: 'lanzamiento',
+    titulo: 'Lanzamiento',
+    texto: 'Publicamos, conectamos Google y te enseñamos a usar tu panel.',
+    recibis: 'Recibís tu web en línea, con el dominio y los accesos a tu nombre.',
+  },
+  {
+    numero: '05',
+    icono: 'medicion',
+    titulo: 'Medición y mejora',
+    texto: 'Cada mes miramos qué funcionó y qué ajustamos.',
+    recibis: 'Recibís un informe con números concretos y próximos pasos.',
+  },
 ];
 
 export type IconoBeneficio = 'equipo' | 'codigo' | 'llave' | 'numeros' | 'charla' | 'calendario';
@@ -32,6 +71,8 @@ export interface Integrante {
   linkedin: string | null;
   /** Dirección del gradiente del avatar. */
   gradiente: 'directo' | 'inverso';
+  /** Foto cuadrada en public/equipo/ (por ejemplo '/equipo/gabriel.jpg'). Sin foto se muestran las iniciales. */
+  foto?: string;
 }
 
 /** PENDIENTE: [LINKEDIN_PRISCILA] y fotos del equipo. */

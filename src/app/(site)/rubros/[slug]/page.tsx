@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, ChevronRight, Search } from 'lucide-react';
+import { ArrowRight, ChevronRight } from 'lucide-react';
 
 import { BlogDestacados } from '@/components/blog/blog-destacados';
 import { ICON_GRADIENT } from '@/components/brand/gradient-defs';
@@ -13,6 +13,10 @@ import { iconosServicio } from '@/components/sections/servicios';
 import { buttonVariants } from '@/components/ui/button';
 import { WhatsAppLink } from '@/components/whatsapp-link';
 import { CasoResumen } from '@/components/casos/caso-resumen';
+import { BusquedasTipeadas } from '@/components/escenas/busquedas-tipeadas';
+import { EscenaWeb } from '@/components/escenas/escenas-servicio';
+import { PaginaEjemplo } from '@/components/escenas/pagina-ejemplo';
+import { websPorRubro } from '@/data/empresas-ejemplo';
 import { siteConfig } from '@/config/site';
 import { casos } from '@/data/casos';
 import { getRubro, rubros } from '@/data/rubros';
@@ -59,6 +63,7 @@ export default async function RubroPage({ params }: Props) {
 
   const articulos = await getPostsParaEnlazar(rubro.etiquetasBlog);
   const caso = rubro.mostrarCaso ? casos[0] : undefined;
+  const web = websPorRubro[rubro.id];
   const otros = rubros.filter((r) => r.id !== rubro.id);
   const url = `${siteConfig.url}/rubros/${rubro.id}`;
   const orgId = `${siteConfig.url}/#organizacion`;
@@ -120,30 +125,39 @@ export default async function RubroPage({ params }: Props) {
             </ol>
           </nav>
 
-          <div className="flex max-w-[780px] flex-col gap-5">
-            <p className="m-0 text-[13px] font-semibold uppercase tracking-[0.14em] text-teal">Por rubro</p>
-            <h1 className="m-0 text-balance font-display text-[clamp(34px,5vw,56px)] font-bold leading-[1.08] tracking-[-0.02em] text-title">
-              {rubro.h1}
-            </h1>
-            {rubro.intro.map((p) => (
-              <p key={p} className="m-0 text-[clamp(17px,2vw,19px)] leading-[1.6]">
-                {p}
-              </p>
-            ))}
-            <div className="mt-2 flex flex-wrap gap-3">
-              <WhatsAppLink
-                mensaje={rubro.mensaje}
-                origen="rubro"
-                params={{ rubro: rubro.id }}
-                className={buttonVariants({ variant: 'primary', size: 'lg' })}
-              >
-                <WhatsApp className="h-5 w-5" aria-hidden="true" />
-                Pedí tu diagnóstico sin cargo
-              </WhatsAppLink>
-              <a href="#que-mostrar" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
-                Qué tiene que tener tu web
-              </a>
+          <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)]">
+            <div className="flex flex-col gap-5">
+              <p className="m-0 text-[13px] font-semibold uppercase tracking-[0.14em] text-teal">Por rubro</p>
+              <h1 className="m-0 text-balance font-display text-[clamp(34px,4.6vw,52px)] font-bold leading-[1.08] tracking-[-0.02em] text-title">
+                {rubro.h1}
+              </h1>
+              {rubro.intro.map((p) => (
+                <p key={p} className="m-0 text-[clamp(17px,1.8vw,19px)] leading-[1.6]">
+                  {p}
+                </p>
+              ))}
+              <div className="mt-2 flex flex-wrap gap-3">
+                <WhatsAppLink
+                  mensaje={rubro.mensaje}
+                  origen="rubro"
+                  params={{ rubro: rubro.id }}
+                  className={buttonVariants({ variant: 'primary', size: 'lg' })}
+                >
+                  <WhatsApp className="h-5 w-5" aria-hidden="true" />
+                  Pedí tu diagnóstico sin cargo
+                </WhatsAppLink>
+                <a href="#que-mostrar" className={buttonVariants({ variant: 'outline', size: 'lg' })}>
+                  Qué tiene que tener tu web
+                </a>
+              </div>
             </div>
+            {web && (
+              <EscenaWeb
+                empresa={web.empresa}
+                rubro={rubro.nombre}
+                className="overflow-hidden rounded-[20px] border border-line bg-surface shadow-mock"
+              />
+            )}
           </div>
         </div>
       </section>
@@ -167,26 +181,18 @@ export default async function RubroPage({ params }: Props) {
       </Section>
 
       {/* Cómo te buscan */}
-      <Section id="busquedas" containerClassName="gap-10" aria-labelledby="busquedas-titulo">
-        <SectionHeading
-          id="busquedas-titulo"
-          eyebrow="Cómo te buscan"
-          title="Lo que escriben en Google antes de llamarte."
-          text="Ninguna de estas búsquedas incluye el nombre de tu empresa: son personas que todavía no te conocen. Ahí está el trabajo nuevo."
-        />
-        <Reveal>
-          <ul className="m-0 flex list-none flex-wrap gap-2.5 p-0">
-            {rubro.busquedas.map((b) => (
-              <li
-                key={b}
-                className="inline-flex items-center gap-2 rounded-full border border-line bg-surface-2 px-4 py-2.5 text-[15px] text-list"
-              >
-                <Search className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
-                {b}
-              </li>
-            ))}
-          </ul>
-        </Reveal>
+      <Section id="busquedas" aria-labelledby="busquedas-titulo">
+        <div className="grid items-center gap-x-14 gap-y-10 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)]">
+          <SectionHeading
+            id="busquedas-titulo"
+            eyebrow="Cómo te buscan"
+            title="Lo que escriben en Google antes de llamarte."
+            text="Ninguna de estas búsquedas incluye el nombre de tu empresa: son personas que todavía no te conocen. Ahí está el trabajo nuevo."
+          />
+          <Reveal>
+            <BusquedasTipeadas busquedas={rubro.busquedas} />
+          </Reveal>
+        </div>
       </Section>
 
       {/* Qué tiene que mostrar la web */}
@@ -195,20 +201,36 @@ export default async function RubroPage({ params }: Props) {
           id="que-mostrar-titulo"
           eyebrow="Qué tiene que tener tu web"
           title="Lo que tu cliente necesita ver para elegirte."
+          text={web ? `Cada número marca dónde va en la web de ${web.empresa.nombre}, una empresa de ejemplo.` : undefined}
         />
-        <ol className="m-0 grid list-none grid-cols-[repeat(auto-fit,minmax(min(100%,320px),1fr))] gap-4 p-0">
-          {rubro.queMostrar.map((m, i) => (
-            <Reveal as="li" key={m.titulo} index={i} className="flex gap-4 rounded-[18px] border border-line bg-surface p-6">
-              <span className="font-display text-[22px] font-bold leading-none text-teal" aria-hidden="true">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              <div className="flex flex-col gap-2">
-                <h3 className="m-0 font-display text-[17px] font-semibold leading-[1.35] text-title">{m.titulo}</h3>
-                <p className="m-0 text-[15px] leading-[1.6] text-list">{m.texto}</p>
-              </div>
-            </Reveal>
-          ))}
-        </ol>
+        <div className="grid items-start gap-x-12 gap-y-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)]">
+          {web && (
+            <figure className="m-0 flex flex-col gap-3 lg:sticky lg:top-24">
+              <PaginaEjemplo
+                web={web}
+                etiqueta={`Ejemplo: la web completa de ${web.empresa.nombre}, una empresa inventada de ${rubro.nombre}, con un número en cada parte que coincide con la lista.`}
+                className="rounded-[20px] border border-line bg-ink/40"
+              />
+              <figcaption className="text-[12.5px] text-muted">Ejemplo con una empresa inventada</figcaption>
+            </figure>
+          )}
+          <ol className="m-0 flex list-none flex-col gap-4 p-0">
+            {rubro.queMostrar.map((m, i) => (
+              <Reveal as="li" key={m.titulo} index={i} className="flex gap-4 rounded-[18px] border border-line bg-surface p-6">
+                <span
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-teal font-display text-[14px] font-bold text-ink"
+                  aria-hidden="true"
+                >
+                  {i + 1}
+                </span>
+                <div className="flex flex-col gap-2">
+                  <h3 className="m-0 font-display text-[17px] font-semibold leading-[1.35] text-title">{m.titulo}</h3>
+                  <p className="m-0 text-[15px] leading-[1.6] text-list">{m.texto}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       {/* Qué hacemos */}

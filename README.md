@@ -234,7 +234,7 @@ Estado al 30/11/2026: hecho todo menos el tráfico interno. Retención de evento
 - [x] Piezas y fotos reales de Iron Tower y Fire Vertical en los ejemplos de los planes (con permiso de las dos empresas)
 - [ ] Tipo de factura en "¿Cómo se paga?" (`src/data/faq.ts`) cuando Lupa sea monotributista
 - [ ] Revisar el texto de `/privacidad` (es un borrador base)
-- [ ] Fotos del equipo (hoy son avatares con iniciales)
+- [ ] Fotos del equipo (hoy son avatares con iniciales): una foto cuadrada por persona (mínimo 300 × 300 px) en `public/equipo/` y su ruta en el campo `foto` de cada integrante en `src/data/home.ts` (por ejemplo `foto: '/equipo/gabriel.jpg'`). Con eso reemplaza sola las iniciales
 - [ ] Logo de Iron Tower (con permiso)
 - [x] ID de GA4 en `siteConfig.googleAnalyticsId` (cuenta de Gabriel)
 - [x] Configuración de GA4 (retención 14 meses, eventos clave, 22 dimensiones, vínculo con Search Console)

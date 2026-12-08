@@ -50,3 +50,39 @@ export function MasEnCelular({ etiqueta, children, className }: { etiqueta: stri
     </>
   );
 }
+
+/**
+ * Lista con ✓ que en el celular muestra solo los primeros ítems y un botón para ver el resto.
+ * Todos los ítems están siempre en el HTML.
+ */
+export function ListaEnCelular({
+  items,
+  visibles = 4,
+  etiqueta,
+  className,
+}: {
+  items: string[];
+  visibles?: number;
+  etiqueta: string;
+  className?: string;
+}) {
+  const [abierto, setAbierto] = useState(false);
+  const id = useId();
+  return (
+    <>
+      <ul id={id} className={cn('m-0 list-none p-0', className)}>
+        {items.map((it, i) => (
+          <li key={it} className={cn('flex gap-2.5', i >= visibles && !abierto && 'max-md:hidden')}>
+            <span className="shrink-0 text-teal" aria-hidden="true">
+              ✓
+            </span>
+            <span>{it}</span>
+          </li>
+        ))}
+      </ul>
+      {items.length > visibles && (
+        <BotonDesplegar abierto={abierto} onClick={() => setAbierto((a) => !a)} etiqueta={etiqueta} controla={id} />
+      )}
+    </>
+  );
+}

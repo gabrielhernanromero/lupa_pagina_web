@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { ArrowRight, ArrowUpRight, ChevronRight } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Check, ChevronRight, Minus, X } from 'lucide-react';
 
 import { WhatsApp } from '@/components/brand/icons';
 import { CapturaNavegador, MontajeCaso } from '@/components/casos/capturas';
@@ -161,20 +161,56 @@ export default async function CasoPage({ params }: Props) {
         </ul>
       </Section>
 
-      {/* Desafío y resultado */}
-      <Section containerClassName="gap-10" aria-labelledby="desafio-titulo">
-        <div className="grid gap-[18px] md:grid-cols-2">
-          <Reveal className="flex flex-col gap-3 rounded-[20px] border border-line bg-surface p-[clamp(24px,3vw,36px)]">
-            <h2 id="desafio-titulo" className="m-0 text-[13px] font-semibold uppercase tracking-[0.12em] text-muted">
-              El desafío
-            </h2>
-            <p className="m-0 font-display text-[clamp(20px,2.4vw,24px)] font-semibold leading-[1.35] text-title">{caso.desafio}</p>
-          </Reveal>
-          <Reveal index={1} className="flex flex-col gap-3 rounded-[20px] border border-teal/30 bg-teal/[0.05] p-[clamp(24px,3vw,36px)]">
-            <h2 className="m-0 text-[13px] font-semibold uppercase tracking-[0.12em] text-teal">El resultado</h2>
-            <p className="m-0 font-display text-[clamp(20px,2.4vw,24px)] font-semibold leading-[1.35] text-title">{caso.resultado}</p>
-          </Reveal>
-        </div>
+      {/* Antes y hoy */}
+      <Section containerClassName="gap-10" aria-labelledby="antes-hoy-titulo">
+        <SectionHeading
+          id="antes-hoy-titulo"
+          eyebrow="Antes y después"
+          title="Lo que cambió, sin adornos."
+          text="Cómo estaban antes de empezar y cómo están hoy. Todo se puede comprobar en su web."
+        />
+        <Reveal className="overflow-hidden rounded-[20px] border border-line bg-surface">
+          <div className="grid grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)_minmax(0,1.25fr)] gap-6 border-b border-line px-7 py-4 text-[13px] font-semibold max-md:hidden" aria-hidden="true">
+            <span />
+            <span className="text-danger">Antes</span>
+            <span className="text-teal">Hoy</span>
+          </div>
+          <dl className="m-0">
+            {[...caso.antesYHoy, { aspecto: 'Resultado', antes: caso.desafio, hoy: caso.resultado }].map((f, i, lista) => {
+              const final = i === lista.length - 1;
+              return (
+                <div
+                  key={f.aspecto}
+                  className={cn(
+                    'grid gap-x-6 gap-y-3 px-7 py-5 md:grid-cols-[minmax(0,0.75fr)_minmax(0,1fr)_minmax(0,1.25fr)] md:items-baseline max-md:px-5',
+                    !final && 'border-b border-line',
+                    final && 'bg-teal/[0.06]',
+                  )}
+                >
+                  <dt className={cn('font-display font-semibold text-title', final ? 'text-[19px]' : 'text-[16px]')}>{f.aspecto}</dt>
+                  <dd className="m-0 flex gap-2.5 text-[15px] leading-[1.55] text-muted">
+                    {final ? (
+                      <Minus className="mt-1 h-3.5 w-3.5 shrink-0 text-muted" strokeWidth={2.6} aria-hidden="true" />
+                    ) : (
+                      <X className="mt-1 h-3.5 w-3.5 shrink-0 text-danger" strokeWidth={2.6} aria-hidden="true" />
+                    )}
+                    <span>
+                      <span className="sr-only">Antes: </span>
+                      {f.antes}
+                    </span>
+                  </dd>
+                  <dd className={cn('m-0 flex gap-2.5 leading-[1.55] text-list', final ? 'text-[16px] font-semibold text-title' : 'text-[15px]')}>
+                    <Check className="mt-1 h-3.5 w-3.5 shrink-0 text-teal" strokeWidth={2.8} aria-hidden="true" />
+                    <span>
+                      <span className="sr-only">Hoy: </span>
+                      {f.hoy}
+                    </span>
+                  </dd>
+                </div>
+              );
+            })}
+          </dl>
+        </Reveal>
       </Section>
 
       {/* Qué hicimos */}
